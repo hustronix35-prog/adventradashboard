@@ -29,6 +29,11 @@ export type Trip = $Result.DefaultSelection<Prisma.$TripPayload>
  */
 export type Booking = $Result.DefaultSelection<Prisma.$BookingPayload>
 /**
+ * Model Payment
+ * 
+ */
+export type Payment = $Result.DefaultSelection<Prisma.$PaymentPayload>
+/**
  * Model Circle
  * 
  */
@@ -205,6 +210,16 @@ export class PrismaClient<
     * ```
     */
   get booking(): Prisma.BookingDelegate<ExtArgs>;
+
+  /**
+   * `prisma.payment`: Exposes CRUD operations for the **Payment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Payments
+    * const payments = await prisma.payment.findMany()
+    * ```
+    */
+  get payment(): Prisma.PaymentDelegate<ExtArgs>;
 
   /**
    * `prisma.circle`: Exposes CRUD operations for the **Circle** model.
@@ -728,6 +743,7 @@ export namespace Prisma {
     User: 'User',
     Trip: 'Trip',
     Booking: 'Booking',
+    Payment: 'Payment',
     Circle: 'Circle',
     CircleMember: 'CircleMember',
     Organizer: 'Organizer',
@@ -749,7 +765,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     meta: {
-      modelProps: 'user' | 'trip' | 'booking' | 'circle' | 'circleMember' | 'organizer' | 'message' | 'review'
+      modelProps: 'user' | 'trip' | 'booking' | 'payment' | 'circle' | 'circleMember' | 'organizer' | 'message' | 'review'
       txIsolationLevel: Prisma.TransactionIsolationLevel
     },
     model: {
@@ -780,6 +796,10 @@ export namespace Prisma {
           create: {
             args: Prisma.UserCreateArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$UserPayload>
+          }
+          createMany: {
+            args: Prisma.UserCreateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
           }
           delete: {
             args: Prisma.UserDeleteArgs<ExtArgs>,
@@ -843,6 +863,10 @@ export namespace Prisma {
             args: Prisma.TripCreateArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$TripPayload>
           }
+          createMany: {
+            args: Prisma.TripCreateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
+          }
           delete: {
             args: Prisma.TripDeleteArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$TripPayload>
@@ -905,6 +929,10 @@ export namespace Prisma {
             args: Prisma.BookingCreateArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$BookingPayload>
           }
+          createMany: {
+            args: Prisma.BookingCreateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
+          }
           delete: {
             args: Prisma.BookingDeleteArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$BookingPayload>
@@ -939,6 +967,72 @@ export namespace Prisma {
           }
         }
       }
+      Payment: {
+        payload: Prisma.$PaymentPayload<ExtArgs>
+        fields: Prisma.PaymentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PaymentFindUniqueArgs<ExtArgs>,
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PaymentFindUniqueOrThrowArgs<ExtArgs>,
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          findFirst: {
+            args: Prisma.PaymentFindFirstArgs<ExtArgs>,
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PaymentFindFirstOrThrowArgs<ExtArgs>,
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          findMany: {
+            args: Prisma.PaymentFindManyArgs<ExtArgs>,
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          create: {
+            args: Prisma.PaymentCreateArgs<ExtArgs>,
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          createMany: {
+            args: Prisma.PaymentCreateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
+          }
+          delete: {
+            args: Prisma.PaymentDeleteArgs<ExtArgs>,
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          update: {
+            args: Prisma.PaymentUpdateArgs<ExtArgs>,
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          deleteMany: {
+            args: Prisma.PaymentDeleteManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PaymentUpdateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
+          }
+          upsert: {
+            args: Prisma.PaymentUpsertArgs<ExtArgs>,
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          aggregate: {
+            args: Prisma.PaymentAggregateArgs<ExtArgs>,
+            result: $Utils.Optional<AggregatePayment>
+          }
+          groupBy: {
+            args: Prisma.PaymentGroupByArgs<ExtArgs>,
+            result: $Utils.Optional<PaymentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PaymentCountArgs<ExtArgs>,
+            result: $Utils.Optional<PaymentCountAggregateOutputType> | number
+          }
+        }
+      }
       Circle: {
         payload: Prisma.$CirclePayload<ExtArgs>
         fields: Prisma.CircleFieldRefs
@@ -966,6 +1060,10 @@ export namespace Prisma {
           create: {
             args: Prisma.CircleCreateArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$CirclePayload>
+          }
+          createMany: {
+            args: Prisma.CircleCreateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
           }
           delete: {
             args: Prisma.CircleDeleteArgs<ExtArgs>,
@@ -1029,6 +1127,10 @@ export namespace Prisma {
             args: Prisma.CircleMemberCreateArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$CircleMemberPayload>
           }
+          createMany: {
+            args: Prisma.CircleMemberCreateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
+          }
           delete: {
             args: Prisma.CircleMemberDeleteArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$CircleMemberPayload>
@@ -1090,6 +1192,10 @@ export namespace Prisma {
           create: {
             args: Prisma.OrganizerCreateArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$OrganizerPayload>
+          }
+          createMany: {
+            args: Prisma.OrganizerCreateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
           }
           delete: {
             args: Prisma.OrganizerDeleteArgs<ExtArgs>,
@@ -1153,6 +1259,10 @@ export namespace Prisma {
             args: Prisma.MessageCreateArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$MessagePayload>
           }
+          createMany: {
+            args: Prisma.MessageCreateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
+          }
           delete: {
             args: Prisma.MessageDeleteArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$MessagePayload>
@@ -1214,6 +1324,10 @@ export namespace Prisma {
           create: {
             args: Prisma.ReviewCreateArgs<ExtArgs>,
             result: $Utils.PayloadToResult<Prisma.$ReviewPayload>
+          }
+          createMany: {
+            args: Prisma.ReviewCreateManyArgs<ExtArgs>,
+            result: Prisma.BatchPayload
           }
           delete: {
             args: Prisma.ReviewDeleteArgs<ExtArgs>,
@@ -2011,6 +2125,22 @@ export namespace Prisma {
     ): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'create'>, never, ExtArgs>
 
     /**
+     * Create many Users.
+     *     @param {UserCreateManyArgs} args - Arguments to create many Users.
+     *     @example
+     *     // Create many Users
+     *     const user = await prisma.user.createMany({
+     *       data: {
+     *         // ... provide data here
+     *       }
+     *     })
+     *     
+    **/
+    createMany<T extends UserCreateManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, UserCreateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
+
+    /**
      * Delete a User.
      * @param {UserDeleteArgs} args - Arguments to delete one User.
      * @example
@@ -2495,6 +2625,18 @@ export namespace Prisma {
      * The data needed to create a User.
      */
     data: XOR<UserCreateInput, UserUncheckedCreateInput>
+  }
+
+
+  /**
+   * User createMany
+   */
+  export type UserCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Users.
+     */
+    data: UserCreateManyInput | UserCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
 
@@ -3550,6 +3692,22 @@ export namespace Prisma {
     ): Prisma__TripClient<$Result.GetResult<Prisma.$TripPayload<ExtArgs>, T, 'create'>, never, ExtArgs>
 
     /**
+     * Create many Trips.
+     *     @param {TripCreateManyArgs} args - Arguments to create many Trips.
+     *     @example
+     *     // Create many Trips
+     *     const trip = await prisma.trip.createMany({
+     *       data: {
+     *         // ... provide data here
+     *       }
+     *     })
+     *     
+    **/
+    createMany<T extends TripCreateManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, TripCreateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
+
+    /**
      * Delete a Trip.
      * @param {TripDeleteArgs} args - Arguments to delete one Trip.
      * @example
@@ -4071,6 +4229,18 @@ export namespace Prisma {
 
 
   /**
+   * Trip createMany
+   */
+  export type TripCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Trips.
+     */
+    data: TripCreateManyInput | TripCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+
+  /**
    * Trip update
    */
   export type TripUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4290,12 +4460,12 @@ export namespace Prisma {
 
   export type BookingAvgAggregateOutputType = {
     guests: number | null
-    totalPrice: number | null
+    totalAmount: number | null
   }
 
   export type BookingSumAggregateOutputType = {
     guests: number | null
-    totalPrice: number | null
+    totalAmount: number | null
   }
 
   export type BookingMinAggregateOutputType = {
@@ -4304,9 +4474,8 @@ export namespace Prisma {
     tripId: string | null
     date: Date | null
     guests: number | null
-    totalPrice: number | null
+    totalAmount: number | null
     status: string | null
-    paymentStatus: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -4317,9 +4486,8 @@ export namespace Prisma {
     tripId: string | null
     date: Date | null
     guests: number | null
-    totalPrice: number | null
+    totalAmount: number | null
     status: string | null
-    paymentStatus: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -4330,9 +4498,8 @@ export namespace Prisma {
     tripId: number
     date: number
     guests: number
-    totalPrice: number
+    totalAmount: number
     status: number
-    paymentStatus: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -4341,12 +4508,12 @@ export namespace Prisma {
 
   export type BookingAvgAggregateInputType = {
     guests?: true
-    totalPrice?: true
+    totalAmount?: true
   }
 
   export type BookingSumAggregateInputType = {
     guests?: true
-    totalPrice?: true
+    totalAmount?: true
   }
 
   export type BookingMinAggregateInputType = {
@@ -4355,9 +4522,8 @@ export namespace Prisma {
     tripId?: true
     date?: true
     guests?: true
-    totalPrice?: true
+    totalAmount?: true
     status?: true
-    paymentStatus?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -4368,9 +4534,8 @@ export namespace Prisma {
     tripId?: true
     date?: true
     guests?: true
-    totalPrice?: true
+    totalAmount?: true
     status?: true
-    paymentStatus?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -4381,9 +4546,8 @@ export namespace Prisma {
     tripId?: true
     date?: true
     guests?: true
-    totalPrice?: true
+    totalAmount?: true
     status?: true
-    paymentStatus?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -4481,9 +4645,8 @@ export namespace Prisma {
     tripId: string
     date: Date
     guests: number
-    totalPrice: number
+    totalAmount: number
     status: string
-    paymentStatus: string
     createdAt: Date
     updatedAt: Date
     _count: BookingCountAggregateOutputType | null
@@ -4513,13 +4676,13 @@ export namespace Prisma {
     tripId?: boolean
     date?: boolean
     guests?: boolean
-    totalPrice?: boolean
+    totalAmount?: boolean
     status?: boolean
-    paymentStatus?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     trip?: boolean | TripDefaultArgs<ExtArgs>
+    payment?: boolean | Booking$paymentArgs<ExtArgs>
   }, ExtArgs["result"]["booking"]>
 
   export type BookingSelectScalar = {
@@ -4528,9 +4691,8 @@ export namespace Prisma {
     tripId?: boolean
     date?: boolean
     guests?: boolean
-    totalPrice?: boolean
+    totalAmount?: boolean
     status?: boolean
-    paymentStatus?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -4538,6 +4700,7 @@ export namespace Prisma {
   export type BookingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     trip?: boolean | TripDefaultArgs<ExtArgs>
+    payment?: boolean | Booking$paymentArgs<ExtArgs>
   }
 
 
@@ -4546,6 +4709,7 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
       trip: Prisma.$TripPayload<ExtArgs>
+      payment: Prisma.$PaymentPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4553,9 +4717,8 @@ export namespace Prisma {
       tripId: string
       date: Date
       guests: number
-      totalPrice: number
+      totalAmount: number
       status: string
-      paymentStatus: string
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["booking"]>
@@ -4673,6 +4836,22 @@ export namespace Prisma {
     create<T extends BookingCreateArgs<ExtArgs>>(
       args: SelectSubset<T, BookingCreateArgs<ExtArgs>>
     ): Prisma__BookingClient<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, 'create'>, never, ExtArgs>
+
+    /**
+     * Create many Bookings.
+     *     @param {BookingCreateManyArgs} args - Arguments to create many Bookings.
+     *     @example
+     *     // Create many Bookings
+     *     const booking = await prisma.booking.createMany({
+     *       data: {
+     *         // ... provide data here
+     *       }
+     *     })
+     *     
+    **/
+    createMany<T extends BookingCreateManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, BookingCreateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
 
     /**
      * Delete a Booking.
@@ -4911,6 +5090,8 @@ export namespace Prisma {
 
     trip<T extends TripDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TripDefaultArgs<ExtArgs>>): Prisma__TripClient<$Result.GetResult<Prisma.$TripPayload<ExtArgs>, T, 'findUniqueOrThrow'> | Null, Null, ExtArgs>;
 
+    payment<T extends Booking$paymentArgs<ExtArgs> = {}>(args?: Subset<T, Booking$paymentArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'findUniqueOrThrow'> | null, null, ExtArgs>;
+
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4944,9 +5125,8 @@ export namespace Prisma {
     readonly tripId: FieldRef<"Booking", 'String'>
     readonly date: FieldRef<"Booking", 'DateTime'>
     readonly guests: FieldRef<"Booking", 'Int'>
-    readonly totalPrice: FieldRef<"Booking", 'Int'>
+    readonly totalAmount: FieldRef<"Booking", 'Int'>
     readonly status: FieldRef<"Booking", 'String'>
-    readonly paymentStatus: FieldRef<"Booking", 'String'>
     readonly createdAt: FieldRef<"Booking", 'DateTime'>
     readonly updatedAt: FieldRef<"Booking", 'DateTime'>
   }
@@ -5154,6 +5334,18 @@ export namespace Prisma {
 
 
   /**
+   * Booking createMany
+   */
+  export type BookingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Bookings.
+     */
+    data: BookingCreateManyInput | BookingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+
+  /**
    * Booking update
    */
   export type BookingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5249,6 +5441,22 @@ export namespace Prisma {
 
 
   /**
+   * Booking.payment
+   */
+  export type Booking$paymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+  }
+
+
+  /**
    * Booking without action
    */
   export type BookingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5260,6 +5468,1013 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well.
      */
     include?: BookingInclude<ExtArgs> | null
+  }
+
+
+
+  /**
+   * Model Payment
+   */
+
+  export type AggregatePayment = {
+    _count: PaymentCountAggregateOutputType | null
+    _avg: PaymentAvgAggregateOutputType | null
+    _sum: PaymentSumAggregateOutputType | null
+    _min: PaymentMinAggregateOutputType | null
+    _max: PaymentMaxAggregateOutputType | null
+  }
+
+  export type PaymentAvgAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type PaymentSumAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type PaymentMinAggregateOutputType = {
+    id: string | null
+    bookingId: string | null
+    amount: number | null
+    currency: string | null
+    provider: string | null
+    transactionId: string | null
+    status: string | null
+    metadata: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PaymentMaxAggregateOutputType = {
+    id: string | null
+    bookingId: string | null
+    amount: number | null
+    currency: string | null
+    provider: string | null
+    transactionId: string | null
+    status: string | null
+    metadata: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PaymentCountAggregateOutputType = {
+    id: number
+    bookingId: number
+    amount: number
+    currency: number
+    provider: number
+    transactionId: number
+    status: number
+    metadata: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PaymentAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type PaymentSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type PaymentMinAggregateInputType = {
+    id?: true
+    bookingId?: true
+    amount?: true
+    currency?: true
+    provider?: true
+    transactionId?: true
+    status?: true
+    metadata?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PaymentMaxAggregateInputType = {
+    id?: true
+    bookingId?: true
+    amount?: true
+    currency?: true
+    provider?: true
+    transactionId?: true
+    status?: true
+    metadata?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PaymentCountAggregateInputType = {
+    id?: true
+    bookingId?: true
+    amount?: true
+    currency?: true
+    provider?: true
+    transactionId?: true
+    status?: true
+    metadata?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PaymentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Payment to aggregate.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Payments
+    **/
+    _count?: true | PaymentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PaymentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PaymentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PaymentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PaymentMaxAggregateInputType
+  }
+
+  export type GetPaymentAggregateType<T extends PaymentAggregateArgs> = {
+        [P in keyof T & keyof AggregatePayment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePayment[P]>
+      : GetScalarType<T[P], AggregatePayment[P]>
+  }
+
+
+
+
+  export type PaymentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithAggregationInput | PaymentOrderByWithAggregationInput[]
+    by: PaymentScalarFieldEnum[] | PaymentScalarFieldEnum
+    having?: PaymentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PaymentCountAggregateInputType | true
+    _avg?: PaymentAvgAggregateInputType
+    _sum?: PaymentSumAggregateInputType
+    _min?: PaymentMinAggregateInputType
+    _max?: PaymentMaxAggregateInputType
+  }
+
+  export type PaymentGroupByOutputType = {
+    id: string
+    bookingId: string
+    amount: number
+    currency: string
+    provider: string
+    transactionId: string | null
+    status: string
+    metadata: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PaymentCountAggregateOutputType | null
+    _avg: PaymentAvgAggregateOutputType | null
+    _sum: PaymentSumAggregateOutputType | null
+    _min: PaymentMinAggregateOutputType | null
+    _max: PaymentMaxAggregateOutputType | null
+  }
+
+  type GetPaymentGroupByPayload<T extends PaymentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PaymentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PaymentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PaymentGroupByOutputType[P]>
+            : GetScalarType<T[P], PaymentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bookingId?: boolean
+    amount?: boolean
+    currency?: boolean
+    provider?: boolean
+    transactionId?: boolean
+    status?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    booking?: boolean | BookingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectScalar = {
+    id?: boolean
+    bookingId?: boolean
+    amount?: boolean
+    currency?: boolean
+    provider?: boolean
+    transactionId?: boolean
+    status?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    booking?: boolean | BookingDefaultArgs<ExtArgs>
+  }
+
+
+  export type $PaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Payment"
+    objects: {
+      booking: Prisma.$BookingPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      bookingId: string
+      amount: number
+      currency: string
+      provider: string
+      transactionId: string | null
+      status: string
+      metadata: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["payment"]>
+    composites: {}
+  }
+
+
+  type PaymentGetPayload<S extends boolean | null | undefined | PaymentDefaultArgs> = $Result.GetResult<Prisma.$PaymentPayload, S>
+
+  type PaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PaymentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PaymentCountAggregateInputType | true
+    }
+
+  export interface PaymentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Payment'], meta: { name: 'Payment' } }
+    /**
+     * Find zero or one Payment that matches the filter.
+     * @param {PaymentFindUniqueArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+    **/
+    findUnique<T extends PaymentFindUniqueArgs<ExtArgs>>(
+      args: SelectSubset<T, PaymentFindUniqueArgs<ExtArgs>>
+    ): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'findUnique'> | null, null, ExtArgs>
+
+    /**
+     * Find one Payment that matches the filter or throw an error  with `error.code='P2025'` 
+     *     if no matches were found.
+     * @param {PaymentFindUniqueOrThrowArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+    **/
+    findUniqueOrThrow<T extends PaymentFindUniqueOrThrowArgs<ExtArgs>>(
+      args?: SelectSubset<T, PaymentFindUniqueOrThrowArgs<ExtArgs>>
+    ): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'findUniqueOrThrow'>, never, ExtArgs>
+
+    /**
+     * Find the first Payment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindFirstArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+    **/
+    findFirst<T extends PaymentFindFirstArgs<ExtArgs>>(
+      args?: SelectSubset<T, PaymentFindFirstArgs<ExtArgs>>
+    ): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'findFirst'> | null, null, ExtArgs>
+
+    /**
+     * Find the first Payment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindFirstOrThrowArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+    **/
+    findFirstOrThrow<T extends PaymentFindFirstOrThrowArgs<ExtArgs>>(
+      args?: SelectSubset<T, PaymentFindFirstOrThrowArgs<ExtArgs>>
+    ): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'findFirstOrThrow'>, never, ExtArgs>
+
+    /**
+     * Find zero or more Payments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindManyArgs=} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Payments
+     * const payments = await prisma.payment.findMany()
+     * 
+     * // Get first 10 Payments
+     * const payments = await prisma.payment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const paymentWithIdOnly = await prisma.payment.findMany({ select: { id: true } })
+     * 
+    **/
+    findMany<T extends PaymentFindManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, PaymentFindManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'findMany'>>
+
+    /**
+     * Create a Payment.
+     * @param {PaymentCreateArgs} args - Arguments to create a Payment.
+     * @example
+     * // Create one Payment
+     * const Payment = await prisma.payment.create({
+     *   data: {
+     *     // ... data to create a Payment
+     *   }
+     * })
+     * 
+    **/
+    create<T extends PaymentCreateArgs<ExtArgs>>(
+      args: SelectSubset<T, PaymentCreateArgs<ExtArgs>>
+    ): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'create'>, never, ExtArgs>
+
+    /**
+     * Create many Payments.
+     *     @param {PaymentCreateManyArgs} args - Arguments to create many Payments.
+     *     @example
+     *     // Create many Payments
+     *     const payment = await prisma.payment.createMany({
+     *       data: {
+     *         // ... provide data here
+     *       }
+     *     })
+     *     
+    **/
+    createMany<T extends PaymentCreateManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, PaymentCreateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Payment.
+     * @param {PaymentDeleteArgs} args - Arguments to delete one Payment.
+     * @example
+     * // Delete one Payment
+     * const Payment = await prisma.payment.delete({
+     *   where: {
+     *     // ... filter to delete one Payment
+     *   }
+     * })
+     * 
+    **/
+    delete<T extends PaymentDeleteArgs<ExtArgs>>(
+      args: SelectSubset<T, PaymentDeleteArgs<ExtArgs>>
+    ): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'delete'>, never, ExtArgs>
+
+    /**
+     * Update one Payment.
+     * @param {PaymentUpdateArgs} args - Arguments to update one Payment.
+     * @example
+     * // Update one Payment
+     * const payment = await prisma.payment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+    **/
+    update<T extends PaymentUpdateArgs<ExtArgs>>(
+      args: SelectSubset<T, PaymentUpdateArgs<ExtArgs>>
+    ): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'update'>, never, ExtArgs>
+
+    /**
+     * Delete zero or more Payments.
+     * @param {PaymentDeleteManyArgs} args - Arguments to filter Payments to delete.
+     * @example
+     * // Delete a few Payments
+     * const { count } = await prisma.payment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+    **/
+    deleteMany<T extends PaymentDeleteManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, PaymentDeleteManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Payments
+     * const payment = await prisma.payment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+    **/
+    updateMany<T extends PaymentUpdateManyArgs<ExtArgs>>(
+      args: SelectSubset<T, PaymentUpdateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Payment.
+     * @param {PaymentUpsertArgs} args - Arguments to update or create a Payment.
+     * @example
+     * // Update or create a Payment
+     * const payment = await prisma.payment.upsert({
+     *   create: {
+     *     // ... data to create a Payment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Payment we want to update
+     *   }
+     * })
+    **/
+    upsert<T extends PaymentUpsertArgs<ExtArgs>>(
+      args: SelectSubset<T, PaymentUpsertArgs<ExtArgs>>
+    ): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, 'upsert'>, never, ExtArgs>
+
+    /**
+     * Count the number of Payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentCountArgs} args - Arguments to filter Payments to count.
+     * @example
+     * // Count the number of Payments
+     * const count = await prisma.payment.count({
+     *   where: {
+     *     // ... the filter for the Payments we want to count
+     *   }
+     * })
+    **/
+    count<T extends PaymentCountArgs>(
+      args?: Subset<T, PaymentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PaymentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Payment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PaymentAggregateArgs>(args: Subset<T, PaymentAggregateArgs>): Prisma.PrismaPromise<GetPaymentAggregateType<T>>
+
+    /**
+     * Group by Payment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PaymentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PaymentGroupByArgs['orderBy'] }
+        : { orderBy?: PaymentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PaymentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPaymentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Payment model
+   */
+  readonly fields: PaymentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Payment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: 'PrismaPromise';
+
+    booking<T extends BookingDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BookingDefaultArgs<ExtArgs>>): Prisma__BookingClient<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, 'findUniqueOrThrow'> | Null, Null, ExtArgs>;
+
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>;
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>;
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>;
+  }
+
+
+
+  /**
+   * Fields of the Payment model
+   */ 
+  interface PaymentFieldRefs {
+    readonly id: FieldRef<"Payment", 'String'>
+    readonly bookingId: FieldRef<"Payment", 'String'>
+    readonly amount: FieldRef<"Payment", 'Int'>
+    readonly currency: FieldRef<"Payment", 'String'>
+    readonly provider: FieldRef<"Payment", 'String'>
+    readonly transactionId: FieldRef<"Payment", 'String'>
+    readonly status: FieldRef<"Payment", 'String'>
+    readonly metadata: FieldRef<"Payment", 'String'>
+    readonly createdAt: FieldRef<"Payment", 'DateTime'>
+    readonly updatedAt: FieldRef<"Payment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+
+  /**
+   * Payment findUnique
+   */
+  export type PaymentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+
+  /**
+   * Payment findUniqueOrThrow
+   */
+  export type PaymentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+
+  /**
+   * Payment findFirst
+   */
+  export type PaymentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+
+  /**
+   * Payment findFirstOrThrow
+   */
+  export type PaymentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+
+  /**
+   * Payment findMany
+   */
+  export type PaymentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payments to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+
+  /**
+   * Payment create
+   */
+  export type PaymentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Payment.
+     */
+    data: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+  }
+
+
+  /**
+   * Payment createMany
+   */
+  export type PaymentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Payments.
+     */
+    data: PaymentCreateManyInput | PaymentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+
+  /**
+   * Payment update
+   */
+  export type PaymentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Payment.
+     */
+    data: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+    /**
+     * Choose, which Payment to update.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+
+  /**
+   * Payment updateMany
+   */
+  export type PaymentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Payments.
+     */
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which Payments to update
+     */
+    where?: PaymentWhereInput
+  }
+
+
+  /**
+   * Payment upsert
+   */
+  export type PaymentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Payment to update in case it exists.
+     */
+    where: PaymentWhereUniqueInput
+    /**
+     * In case the Payment found by the `where` argument doesn't exist, create a new Payment with this data.
+     */
+    create: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+    /**
+     * In case the Payment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+  }
+
+
+  /**
+   * Payment delete
+   */
+  export type PaymentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter which Payment to delete.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+
+  /**
+   * Payment deleteMany
+   */
+  export type PaymentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Payments to delete
+     */
+    where?: PaymentWhereInput
+  }
+
+
+  /**
+   * Payment without action
+   */
+  export type PaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well.
+     */
+    include?: PaymentInclude<ExtArgs> | null
   }
 
 
@@ -5601,6 +6816,22 @@ export namespace Prisma {
     create<T extends CircleCreateArgs<ExtArgs>>(
       args: SelectSubset<T, CircleCreateArgs<ExtArgs>>
     ): Prisma__CircleClient<$Result.GetResult<Prisma.$CirclePayload<ExtArgs>, T, 'create'>, never, ExtArgs>
+
+    /**
+     * Create many Circles.
+     *     @param {CircleCreateManyArgs} args - Arguments to create many Circles.
+     *     @example
+     *     // Create many Circles
+     *     const circle = await prisma.circle.createMany({
+     *       data: {
+     *         // ... provide data here
+     *       }
+     *     })
+     *     
+    **/
+    createMany<T extends CircleCreateManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, CircleCreateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
 
     /**
      * Delete a Circle.
@@ -6083,6 +7314,18 @@ export namespace Prisma {
 
 
   /**
+   * Circle createMany
+   */
+  export type CircleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Circles.
+     */
+    data: CircleCreateManyInput | CircleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+
+  /**
    * Circle update
    */
   export type CircleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6557,6 +7800,22 @@ export namespace Prisma {
     ): Prisma__CircleMemberClient<$Result.GetResult<Prisma.$CircleMemberPayload<ExtArgs>, T, 'create'>, never, ExtArgs>
 
     /**
+     * Create many CircleMembers.
+     *     @param {CircleMemberCreateManyArgs} args - Arguments to create many CircleMembers.
+     *     @example
+     *     // Create many CircleMembers
+     *     const circleMember = await prisma.circleMember.createMany({
+     *       data: {
+     *         // ... provide data here
+     *       }
+     *     })
+     *     
+    **/
+    createMany<T extends CircleMemberCreateManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, CircleMemberCreateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
+
+    /**
      * Delete a CircleMember.
      * @param {CircleMemberDeleteArgs} args - Arguments to delete one CircleMember.
      * @example
@@ -7026,6 +8285,18 @@ export namespace Prisma {
      * The data needed to create a CircleMember.
      */
     data: XOR<CircleMemberCreateInput, CircleMemberUncheckedCreateInput>
+  }
+
+
+  /**
+   * CircleMember createMany
+   */
+  export type CircleMemberCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CircleMembers.
+     */
+    data: CircleMemberCreateManyInput | CircleMemberCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
 
@@ -7610,6 +8881,22 @@ export namespace Prisma {
     ): Prisma__OrganizerClient<$Result.GetResult<Prisma.$OrganizerPayload<ExtArgs>, T, 'create'>, never, ExtArgs>
 
     /**
+     * Create many Organizers.
+     *     @param {OrganizerCreateManyArgs} args - Arguments to create many Organizers.
+     *     @example
+     *     // Create many Organizers
+     *     const organizer = await prisma.organizer.createMany({
+     *       data: {
+     *         // ... provide data here
+     *       }
+     *     })
+     *     
+    **/
+    createMany<T extends OrganizerCreateManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, OrganizerCreateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
+
+    /**
      * Delete a Organizer.
      * @param {OrganizerDeleteArgs} args - Arguments to delete one Organizer.
      * @example
@@ -8094,6 +9381,18 @@ export namespace Prisma {
      * The data needed to create a Organizer.
      */
     data: XOR<OrganizerCreateInput, OrganizerUncheckedCreateInput>
+  }
+
+
+  /**
+   * Organizer createMany
+   */
+  export type OrganizerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Organizers.
+     */
+    data: OrganizerCreateManyInput | OrganizerCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
 
@@ -8599,6 +9898,22 @@ export namespace Prisma {
     ): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, 'create'>, never, ExtArgs>
 
     /**
+     * Create many Messages.
+     *     @param {MessageCreateManyArgs} args - Arguments to create many Messages.
+     *     @example
+     *     // Create many Messages
+     *     const message = await prisma.message.createMany({
+     *       data: {
+     *         // ... provide data here
+     *       }
+     *     })
+     *     
+    **/
+    createMany<T extends MessageCreateManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, MessageCreateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
+
+    /**
      * Delete a Message.
      * @param {MessageDeleteArgs} args - Arguments to delete one Message.
      * @example
@@ -9080,6 +10395,18 @@ export namespace Prisma {
      * The data needed to create a Message.
      */
     data: XOR<MessageCreateInput, MessageUncheckedCreateInput>
+  }
+
+
+  /**
+   * Message createMany
+   */
+  export type MessageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Messages.
+     */
+    data: MessageCreateManyInput | MessageCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
 
@@ -9639,6 +10966,22 @@ export namespace Prisma {
     ): Prisma__ReviewClient<$Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, 'create'>, never, ExtArgs>
 
     /**
+     * Create many Reviews.
+     *     @param {ReviewCreateManyArgs} args - Arguments to create many Reviews.
+     *     @example
+     *     // Create many Reviews
+     *     const review = await prisma.review.createMany({
+     *       data: {
+     *         // ... provide data here
+     *       }
+     *     })
+     *     
+    **/
+    createMany<T extends ReviewCreateManyArgs<ExtArgs>>(
+      args?: SelectSubset<T, ReviewCreateManyArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<BatchPayload>
+
+    /**
      * Delete a Review.
      * @param {ReviewDeleteArgs} args - Arguments to delete one Review.
      * @example
@@ -10115,6 +11458,18 @@ export namespace Prisma {
 
 
   /**
+   * Review createMany
+   */
+  export type ReviewCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Reviews.
+     */
+    data: ReviewCreateManyInput | ReviewCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+
+  /**
    * Review update
    */
   export type ReviewUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10246,6 +11601,9 @@ export namespace Prisma {
    */
 
   export const TransactionIsolationLevel: {
+    ReadUncommitted: 'ReadUncommitted',
+    ReadCommitted: 'ReadCommitted',
+    RepeatableRead: 'RepeatableRead',
     Serializable: 'Serializable'
   };
 
@@ -10325,14 +11683,29 @@ export namespace Prisma {
     tripId: 'tripId',
     date: 'date',
     guests: 'guests',
-    totalPrice: 'totalPrice',
+    totalAmount: 'totalAmount',
     status: 'status',
-    paymentStatus: 'paymentStatus',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
+
+
+  export const PaymentScalarFieldEnum: {
+    id: 'id',
+    bookingId: 'bookingId',
+    amount: 'amount',
+    currency: 'currency',
+    provider: 'provider',
+    transactionId: 'transactionId',
+    status: 'status',
+    metadata: 'metadata',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
   export const CircleScalarFieldEnum: {
@@ -10422,6 +11795,14 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const QueryMode: {
+    default: 'default',
+    insensitive: 'insensitive'
+  };
+
+  export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
   export const NullsOrder: {
     first: 'first',
     last: 'last'
@@ -10443,9 +11824,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'String[]'
+   */
+  export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime[]'
+   */
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -10457,9 +11852,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -10849,13 +12258,13 @@ export namespace Prisma {
     tripId?: StringFilter<"Booking"> | string
     date?: DateTimeFilter<"Booking"> | Date | string
     guests?: IntFilter<"Booking"> | number
-    totalPrice?: IntFilter<"Booking"> | number
+    totalAmount?: IntFilter<"Booking"> | number
     status?: StringFilter<"Booking"> | string
-    paymentStatus?: StringFilter<"Booking"> | string
     createdAt?: DateTimeFilter<"Booking"> | Date | string
     updatedAt?: DateTimeFilter<"Booking"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
     trip?: XOR<TripRelationFilter, TripWhereInput>
+    payment?: XOR<PaymentNullableRelationFilter, PaymentWhereInput> | null
   }
 
   export type BookingOrderByWithRelationInput = {
@@ -10864,13 +12273,13 @@ export namespace Prisma {
     tripId?: SortOrder
     date?: SortOrder
     guests?: SortOrder
-    totalPrice?: SortOrder
+    totalAmount?: SortOrder
     status?: SortOrder
-    paymentStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
     trip?: TripOrderByWithRelationInput
+    payment?: PaymentOrderByWithRelationInput
   }
 
   export type BookingWhereUniqueInput = Prisma.AtLeast<{
@@ -10882,13 +12291,13 @@ export namespace Prisma {
     tripId?: StringFilter<"Booking"> | string
     date?: DateTimeFilter<"Booking"> | Date | string
     guests?: IntFilter<"Booking"> | number
-    totalPrice?: IntFilter<"Booking"> | number
+    totalAmount?: IntFilter<"Booking"> | number
     status?: StringFilter<"Booking"> | string
-    paymentStatus?: StringFilter<"Booking"> | string
     createdAt?: DateTimeFilter<"Booking"> | Date | string
     updatedAt?: DateTimeFilter<"Booking"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
     trip?: XOR<TripRelationFilter, TripWhereInput>
+    payment?: XOR<PaymentNullableRelationFilter, PaymentWhereInput> | null
   }, "id">
 
   export type BookingOrderByWithAggregationInput = {
@@ -10897,9 +12306,8 @@ export namespace Prisma {
     tripId?: SortOrder
     date?: SortOrder
     guests?: SortOrder
-    totalPrice?: SortOrder
+    totalAmount?: SortOrder
     status?: SortOrder
-    paymentStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: BookingCountOrderByAggregateInput
@@ -10918,11 +12326,92 @@ export namespace Prisma {
     tripId?: StringWithAggregatesFilter<"Booking"> | string
     date?: DateTimeWithAggregatesFilter<"Booking"> | Date | string
     guests?: IntWithAggregatesFilter<"Booking"> | number
-    totalPrice?: IntWithAggregatesFilter<"Booking"> | number
+    totalAmount?: IntWithAggregatesFilter<"Booking"> | number
     status?: StringWithAggregatesFilter<"Booking"> | string
-    paymentStatus?: StringWithAggregatesFilter<"Booking"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Booking"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Booking"> | Date | string
+  }
+
+  export type PaymentWhereInput = {
+    AND?: PaymentWhereInput | PaymentWhereInput[]
+    OR?: PaymentWhereInput[]
+    NOT?: PaymentWhereInput | PaymentWhereInput[]
+    id?: StringFilter<"Payment"> | string
+    bookingId?: StringFilter<"Payment"> | string
+    amount?: IntFilter<"Payment"> | number
+    currency?: StringFilter<"Payment"> | string
+    provider?: StringFilter<"Payment"> | string
+    transactionId?: StringNullableFilter<"Payment"> | string | null
+    status?: StringFilter<"Payment"> | string
+    metadata?: StringNullableFilter<"Payment"> | string | null
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    updatedAt?: DateTimeFilter<"Payment"> | Date | string
+    booking?: XOR<BookingRelationFilter, BookingWhereInput>
+  }
+
+  export type PaymentOrderByWithRelationInput = {
+    id?: SortOrder
+    bookingId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    provider?: SortOrder
+    transactionId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    booking?: BookingOrderByWithRelationInput
+  }
+
+  export type PaymentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    bookingId?: string
+    AND?: PaymentWhereInput | PaymentWhereInput[]
+    OR?: PaymentWhereInput[]
+    NOT?: PaymentWhereInput | PaymentWhereInput[]
+    amount?: IntFilter<"Payment"> | number
+    currency?: StringFilter<"Payment"> | string
+    provider?: StringFilter<"Payment"> | string
+    transactionId?: StringNullableFilter<"Payment"> | string | null
+    status?: StringFilter<"Payment"> | string
+    metadata?: StringNullableFilter<"Payment"> | string | null
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    updatedAt?: DateTimeFilter<"Payment"> | Date | string
+    booking?: XOR<BookingRelationFilter, BookingWhereInput>
+  }, "id" | "bookingId">
+
+  export type PaymentOrderByWithAggregationInput = {
+    id?: SortOrder
+    bookingId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    provider?: SortOrder
+    transactionId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PaymentCountOrderByAggregateInput
+    _avg?: PaymentAvgOrderByAggregateInput
+    _max?: PaymentMaxOrderByAggregateInput
+    _min?: PaymentMinOrderByAggregateInput
+    _sum?: PaymentSumOrderByAggregateInput
+  }
+
+  export type PaymentScalarWhereWithAggregatesInput = {
+    AND?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
+    OR?: PaymentScalarWhereWithAggregatesInput[]
+    NOT?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Payment"> | string
+    bookingId?: StringWithAggregatesFilter<"Payment"> | string
+    amount?: IntWithAggregatesFilter<"Payment"> | number
+    currency?: StringWithAggregatesFilter<"Payment"> | string
+    provider?: StringWithAggregatesFilter<"Payment"> | string
+    transactionId?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    status?: StringWithAggregatesFilter<"Payment"> | string
+    metadata?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
   }
 
   export type CircleWhereInput = {
@@ -11426,6 +12915,18 @@ export namespace Prisma {
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
   }
 
+  export type UserCreateManyInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    image?: string | null
+    phone?: string | null
+    location?: string | null
+  }
+
   export type UserUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
@@ -11658,6 +13159,55 @@ export namespace Prisma {
     reviews?: ReviewUncheckedUpdateManyWithoutTripNestedInput
   }
 
+  export type TripCreateManyInput = {
+    id?: string
+    title: string
+    description: string
+    image?: string | null
+    gallery?: string | null
+    location: string
+    duration?: string | null
+    durationDays?: number
+    rating?: number
+    reviewCount?: number
+    price?: number
+    difficulty?: string
+    highlights?: string | null
+    itinerary?: string | null
+    inclusions?: string | null
+    exclusions?: string | null
+    bestTime?: string | null
+    tripType?: string | null
+    summitHeight?: string | null
+    region?: string | null
+    placesOfInterest?: string | null
+    routeImage?: string | null
+    route?: string | null
+    requirements?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    isPrivate?: boolean
+    isTest?: boolean
+    activities?: string | null
+    capacity?: number | null
+    startingLocation?: string | null
+    returnLocation?: string | null
+    accommodation?: string | null
+    platformFee?: number | null
+    discountAmount?: number | null
+    tourGuideDetails?: string | null
+    tourGuidePhoto?: string | null
+    cancellationPolicy?: string | null
+    termsAndConditions?: string | null
+    views?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: string
+    deletedAt?: Date | string | null
+    creatorId?: string | null
+    circleId?: string | null
+  }
+
   export type TripUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
@@ -11758,13 +13308,13 @@ export namespace Prisma {
     id?: string
     date: Date | string
     guests: number
-    totalPrice: number
+    totalAmount: number
     status?: string
-    paymentStatus?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutBookingsInput
     trip: TripCreateNestedOneWithoutBookingsInput
+    payment?: PaymentCreateNestedOneWithoutBookingInput
   }
 
   export type BookingUncheckedCreateInput = {
@@ -11773,24 +13323,24 @@ export namespace Prisma {
     tripId: string
     date: Date | string
     guests: number
-    totalPrice: number
+    totalAmount: number
     status?: string
-    paymentStatus?: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    payment?: PaymentUncheckedCreateNestedOneWithoutBookingInput
   }
 
   export type BookingUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutBookingsNestedInput
     trip?: TripUpdateOneRequiredWithoutBookingsNestedInput
+    payment?: PaymentUpdateOneWithoutBookingNestedInput
   }
 
   export type BookingUncheckedUpdateInput = {
@@ -11799,20 +13349,31 @@ export namespace Prisma {
     tripId?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment?: PaymentUncheckedUpdateOneWithoutBookingNestedInput
+  }
+
+  export type BookingCreateManyInput = {
+    id?: string
+    userId: string
+    tripId: string
+    date: Date | string
+    guests: number
+    totalAmount: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type BookingUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -11823,9 +13384,98 @@ export namespace Prisma {
     tripId?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentCreateInput = {
+    id?: string
+    amount: number
+    currency?: string
+    provider: string
+    transactionId?: string | null
+    status: string
+    metadata?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    booking: BookingCreateNestedOneWithoutPaymentInput
+  }
+
+  export type PaymentUncheckedCreateInput = {
+    id?: string
+    bookingId: string
+    amount: number
+    currency?: string
+    provider: string
+    transactionId?: string | null
+    status: string
+    metadata?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    booking?: BookingUpdateOneRequiredWithoutPaymentNestedInput
+  }
+
+  export type PaymentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bookingId?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentCreateManyInput = {
+    id?: string
+    bookingId: string
+    amount: number
+    currency?: string
+    provider: string
+    transactionId?: string | null
+    status: string
+    metadata?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bookingId?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -11882,6 +13532,16 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutCircleNestedInput
   }
 
+  export type CircleCreateManyInput = {
+    id?: string
+    name: string
+    description: string
+    image?: string | null
+    ownerId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type CircleUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -11927,6 +13587,13 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     circleId?: StringFieldUpdateOperationsInput | string
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CircleMemberCreateManyInput = {
+    id?: string
+    userId: string
+    circleId: string
+    joinedAt?: Date | string
   }
 
   export type CircleMemberUpdateManyMutationInput = {
@@ -12041,6 +13708,30 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutOrganizerNestedInput
   }
 
+  export type OrganizerCreateManyInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    image?: string | null
+    bio?: string | null
+    phone?: string | null
+    agencyName?: string | null
+    businessId?: string | null
+    gstId?: string | null
+    experienceYears?: string | null
+    officeLocation?: string | null
+    website?: string | null
+    linkedin?: string | null
+    instagram?: string | null
+    accountHolderName?: string | null
+    bankName?: string | null
+    accountNumber?: string | null
+    ifscCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type OrganizerUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -12141,6 +13832,19 @@ export namespace Prisma {
     recipientId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type MessageCreateManyInput = {
+    id?: string
+    content: string
+    createdAt?: Date | string
+    isRead?: boolean
+    sender: string
+    tripId?: string | null
+    circleId?: string | null
+    organizerId?: string | null
+    userId?: string | null
+    recipientId?: string | null
+  }
+
   export type MessageUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
@@ -12202,6 +13906,16 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ReviewCreateManyInput = {
+    id?: string
+    rating: number
+    content: string
+    userId: string
+    tripId?: string | null
+    isFeatured?: boolean
+    createdAt?: Date | string
+  }
+
   export type ReviewUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     rating?: IntFieldUpdateOperationsInput | number
@@ -12222,8 +13936,8 @@ export namespace Prisma {
 
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -12231,13 +13945,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -12245,13 +13960,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -12362,8 +14078,8 @@ export namespace Prisma {
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -12371,6 +14087,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
@@ -12379,8 +14096,8 @@ export namespace Prisma {
 
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -12388,6 +14105,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
@@ -12396,8 +14114,8 @@ export namespace Prisma {
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -12410,8 +14128,8 @@ export namespace Prisma {
 
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -12421,8 +14139,8 @@ export namespace Prisma {
 
   export type FloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -12432,8 +14150,8 @@ export namespace Prisma {
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -12448,8 +14166,8 @@ export namespace Prisma {
 
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -12459,8 +14177,8 @@ export namespace Prisma {
 
   export type FloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -12649,8 +14367,8 @@ export namespace Prisma {
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -12665,8 +14383,8 @@ export namespace Prisma {
 
   export type FloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -12681,8 +14399,8 @@ export namespace Prisma {
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -12703,8 +14421,8 @@ export namespace Prisma {
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -12719,8 +14437,8 @@ export namespace Prisma {
 
   export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -12743,22 +14461,26 @@ export namespace Prisma {
     isNot?: TripWhereInput
   }
 
+  export type PaymentNullableRelationFilter = {
+    is?: PaymentWhereInput | null
+    isNot?: PaymentWhereInput | null
+  }
+
   export type BookingCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     tripId?: SortOrder
     date?: SortOrder
     guests?: SortOrder
-    totalPrice?: SortOrder
+    totalAmount?: SortOrder
     status?: SortOrder
-    paymentStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type BookingAvgOrderByAggregateInput = {
     guests?: SortOrder
-    totalPrice?: SortOrder
+    totalAmount?: SortOrder
   }
 
   export type BookingMaxOrderByAggregateInput = {
@@ -12767,9 +14489,8 @@ export namespace Prisma {
     tripId?: SortOrder
     date?: SortOrder
     guests?: SortOrder
-    totalPrice?: SortOrder
+    totalAmount?: SortOrder
     status?: SortOrder
-    paymentStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -12780,16 +14501,67 @@ export namespace Prisma {
     tripId?: SortOrder
     date?: SortOrder
     guests?: SortOrder
-    totalPrice?: SortOrder
+    totalAmount?: SortOrder
     status?: SortOrder
-    paymentStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type BookingSumOrderByAggregateInput = {
     guests?: SortOrder
-    totalPrice?: SortOrder
+    totalAmount?: SortOrder
+  }
+
+  export type BookingRelationFilter = {
+    is?: BookingWhereInput
+    isNot?: BookingWhereInput
+  }
+
+  export type PaymentCountOrderByAggregateInput = {
+    id?: SortOrder
+    bookingId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    provider?: SortOrder
+    transactionId?: SortOrder
+    status?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type PaymentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    bookingId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    provider?: SortOrder
+    transactionId?: SortOrder
+    status?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentMinOrderByAggregateInput = {
+    id?: SortOrder
+    bookingId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    provider?: SortOrder
+    transactionId?: SortOrder
+    status?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentSumOrderByAggregateInput = {
+    amount?: SortOrder
   }
 
   export type CircleCountOrderByAggregateInput = {
@@ -13015,84 +14787,98 @@ export namespace Prisma {
   export type BookingCreateNestedManyWithoutUserInput = {
     create?: XOR<BookingCreateWithoutUserInput, BookingUncheckedCreateWithoutUserInput> | BookingCreateWithoutUserInput[] | BookingUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BookingCreateOrConnectWithoutUserInput | BookingCreateOrConnectWithoutUserInput[]
+    createMany?: BookingCreateManyUserInputEnvelope
     connect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
   }
 
   export type TripCreateNestedManyWithoutCreatorInput = {
     create?: XOR<TripCreateWithoutCreatorInput, TripUncheckedCreateWithoutCreatorInput> | TripCreateWithoutCreatorInput[] | TripUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: TripCreateOrConnectWithoutCreatorInput | TripCreateOrConnectWithoutCreatorInput[]
+    createMany?: TripCreateManyCreatorInputEnvelope
     connect?: TripWhereUniqueInput | TripWhereUniqueInput[]
   }
 
   export type CircleMemberCreateNestedManyWithoutUserInput = {
     create?: XOR<CircleMemberCreateWithoutUserInput, CircleMemberUncheckedCreateWithoutUserInput> | CircleMemberCreateWithoutUserInput[] | CircleMemberUncheckedCreateWithoutUserInput[]
     connectOrCreate?: CircleMemberCreateOrConnectWithoutUserInput | CircleMemberCreateOrConnectWithoutUserInput[]
+    createMany?: CircleMemberCreateManyUserInputEnvelope
     connect?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
   }
 
   export type CircleCreateNestedManyWithoutOwnerInput = {
     create?: XOR<CircleCreateWithoutOwnerInput, CircleUncheckedCreateWithoutOwnerInput> | CircleCreateWithoutOwnerInput[] | CircleUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: CircleCreateOrConnectWithoutOwnerInput | CircleCreateOrConnectWithoutOwnerInput[]
+    createMany?: CircleCreateManyOwnerInputEnvelope
     connect?: CircleWhereUniqueInput | CircleWhereUniqueInput[]
   }
 
   export type MessageCreateNestedManyWithoutUserInput = {
     create?: XOR<MessageCreateWithoutUserInput, MessageUncheckedCreateWithoutUserInput> | MessageCreateWithoutUserInput[] | MessageUncheckedCreateWithoutUserInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutUserInput | MessageCreateOrConnectWithoutUserInput[]
+    createMany?: MessageCreateManyUserInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
   export type MessageCreateNestedManyWithoutRecipientInput = {
     create?: XOR<MessageCreateWithoutRecipientInput, MessageUncheckedCreateWithoutRecipientInput> | MessageCreateWithoutRecipientInput[] | MessageUncheckedCreateWithoutRecipientInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutRecipientInput | MessageCreateOrConnectWithoutRecipientInput[]
+    createMany?: MessageCreateManyRecipientInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
   export type ReviewCreateNestedManyWithoutUserInput = {
     create?: XOR<ReviewCreateWithoutUserInput, ReviewUncheckedCreateWithoutUserInput> | ReviewCreateWithoutUserInput[] | ReviewUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReviewCreateOrConnectWithoutUserInput | ReviewCreateOrConnectWithoutUserInput[]
+    createMany?: ReviewCreateManyUserInputEnvelope
     connect?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
   }
 
   export type BookingUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<BookingCreateWithoutUserInput, BookingUncheckedCreateWithoutUserInput> | BookingCreateWithoutUserInput[] | BookingUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BookingCreateOrConnectWithoutUserInput | BookingCreateOrConnectWithoutUserInput[]
+    createMany?: BookingCreateManyUserInputEnvelope
     connect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
   }
 
   export type TripUncheckedCreateNestedManyWithoutCreatorInput = {
     create?: XOR<TripCreateWithoutCreatorInput, TripUncheckedCreateWithoutCreatorInput> | TripCreateWithoutCreatorInput[] | TripUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: TripCreateOrConnectWithoutCreatorInput | TripCreateOrConnectWithoutCreatorInput[]
+    createMany?: TripCreateManyCreatorInputEnvelope
     connect?: TripWhereUniqueInput | TripWhereUniqueInput[]
   }
 
   export type CircleMemberUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<CircleMemberCreateWithoutUserInput, CircleMemberUncheckedCreateWithoutUserInput> | CircleMemberCreateWithoutUserInput[] | CircleMemberUncheckedCreateWithoutUserInput[]
     connectOrCreate?: CircleMemberCreateOrConnectWithoutUserInput | CircleMemberCreateOrConnectWithoutUserInput[]
+    createMany?: CircleMemberCreateManyUserInputEnvelope
     connect?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
   }
 
   export type CircleUncheckedCreateNestedManyWithoutOwnerInput = {
     create?: XOR<CircleCreateWithoutOwnerInput, CircleUncheckedCreateWithoutOwnerInput> | CircleCreateWithoutOwnerInput[] | CircleUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: CircleCreateOrConnectWithoutOwnerInput | CircleCreateOrConnectWithoutOwnerInput[]
+    createMany?: CircleCreateManyOwnerInputEnvelope
     connect?: CircleWhereUniqueInput | CircleWhereUniqueInput[]
   }
 
   export type MessageUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<MessageCreateWithoutUserInput, MessageUncheckedCreateWithoutUserInput> | MessageCreateWithoutUserInput[] | MessageUncheckedCreateWithoutUserInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutUserInput | MessageCreateOrConnectWithoutUserInput[]
+    createMany?: MessageCreateManyUserInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
   export type MessageUncheckedCreateNestedManyWithoutRecipientInput = {
     create?: XOR<MessageCreateWithoutRecipientInput, MessageUncheckedCreateWithoutRecipientInput> | MessageCreateWithoutRecipientInput[] | MessageUncheckedCreateWithoutRecipientInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutRecipientInput | MessageCreateOrConnectWithoutRecipientInput[]
+    createMany?: MessageCreateManyRecipientInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
   export type ReviewUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<ReviewCreateWithoutUserInput, ReviewUncheckedCreateWithoutUserInput> | ReviewCreateWithoutUserInput[] | ReviewUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReviewCreateOrConnectWithoutUserInput | ReviewCreateOrConnectWithoutUserInput[]
+    createMany?: ReviewCreateManyUserInputEnvelope
     connect?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
   }
 
@@ -13112,6 +14898,7 @@ export namespace Prisma {
     create?: XOR<BookingCreateWithoutUserInput, BookingUncheckedCreateWithoutUserInput> | BookingCreateWithoutUserInput[] | BookingUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BookingCreateOrConnectWithoutUserInput | BookingCreateOrConnectWithoutUserInput[]
     upsert?: BookingUpsertWithWhereUniqueWithoutUserInput | BookingUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: BookingCreateManyUserInputEnvelope
     set?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
     disconnect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
     delete?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
@@ -13125,6 +14912,7 @@ export namespace Prisma {
     create?: XOR<TripCreateWithoutCreatorInput, TripUncheckedCreateWithoutCreatorInput> | TripCreateWithoutCreatorInput[] | TripUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: TripCreateOrConnectWithoutCreatorInput | TripCreateOrConnectWithoutCreatorInput[]
     upsert?: TripUpsertWithWhereUniqueWithoutCreatorInput | TripUpsertWithWhereUniqueWithoutCreatorInput[]
+    createMany?: TripCreateManyCreatorInputEnvelope
     set?: TripWhereUniqueInput | TripWhereUniqueInput[]
     disconnect?: TripWhereUniqueInput | TripWhereUniqueInput[]
     delete?: TripWhereUniqueInput | TripWhereUniqueInput[]
@@ -13138,6 +14926,7 @@ export namespace Prisma {
     create?: XOR<CircleMemberCreateWithoutUserInput, CircleMemberUncheckedCreateWithoutUserInput> | CircleMemberCreateWithoutUserInput[] | CircleMemberUncheckedCreateWithoutUserInput[]
     connectOrCreate?: CircleMemberCreateOrConnectWithoutUserInput | CircleMemberCreateOrConnectWithoutUserInput[]
     upsert?: CircleMemberUpsertWithWhereUniqueWithoutUserInput | CircleMemberUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CircleMemberCreateManyUserInputEnvelope
     set?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
     disconnect?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
     delete?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
@@ -13151,6 +14940,7 @@ export namespace Prisma {
     create?: XOR<CircleCreateWithoutOwnerInput, CircleUncheckedCreateWithoutOwnerInput> | CircleCreateWithoutOwnerInput[] | CircleUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: CircleCreateOrConnectWithoutOwnerInput | CircleCreateOrConnectWithoutOwnerInput[]
     upsert?: CircleUpsertWithWhereUniqueWithoutOwnerInput | CircleUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: CircleCreateManyOwnerInputEnvelope
     set?: CircleWhereUniqueInput | CircleWhereUniqueInput[]
     disconnect?: CircleWhereUniqueInput | CircleWhereUniqueInput[]
     delete?: CircleWhereUniqueInput | CircleWhereUniqueInput[]
@@ -13164,6 +14954,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutUserInput, MessageUncheckedCreateWithoutUserInput> | MessageCreateWithoutUserInput[] | MessageUncheckedCreateWithoutUserInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutUserInput | MessageCreateOrConnectWithoutUserInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutUserInput | MessageUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MessageCreateManyUserInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13177,6 +14968,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutRecipientInput, MessageUncheckedCreateWithoutRecipientInput> | MessageCreateWithoutRecipientInput[] | MessageUncheckedCreateWithoutRecipientInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutRecipientInput | MessageCreateOrConnectWithoutRecipientInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutRecipientInput | MessageUpsertWithWhereUniqueWithoutRecipientInput[]
+    createMany?: MessageCreateManyRecipientInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13190,6 +14982,7 @@ export namespace Prisma {
     create?: XOR<ReviewCreateWithoutUserInput, ReviewUncheckedCreateWithoutUserInput> | ReviewCreateWithoutUserInput[] | ReviewUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReviewCreateOrConnectWithoutUserInput | ReviewCreateOrConnectWithoutUserInput[]
     upsert?: ReviewUpsertWithWhereUniqueWithoutUserInput | ReviewUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ReviewCreateManyUserInputEnvelope
     set?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
     disconnect?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
     delete?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
@@ -13203,6 +14996,7 @@ export namespace Prisma {
     create?: XOR<BookingCreateWithoutUserInput, BookingUncheckedCreateWithoutUserInput> | BookingCreateWithoutUserInput[] | BookingUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BookingCreateOrConnectWithoutUserInput | BookingCreateOrConnectWithoutUserInput[]
     upsert?: BookingUpsertWithWhereUniqueWithoutUserInput | BookingUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: BookingCreateManyUserInputEnvelope
     set?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
     disconnect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
     delete?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
@@ -13216,6 +15010,7 @@ export namespace Prisma {
     create?: XOR<TripCreateWithoutCreatorInput, TripUncheckedCreateWithoutCreatorInput> | TripCreateWithoutCreatorInput[] | TripUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: TripCreateOrConnectWithoutCreatorInput | TripCreateOrConnectWithoutCreatorInput[]
     upsert?: TripUpsertWithWhereUniqueWithoutCreatorInput | TripUpsertWithWhereUniqueWithoutCreatorInput[]
+    createMany?: TripCreateManyCreatorInputEnvelope
     set?: TripWhereUniqueInput | TripWhereUniqueInput[]
     disconnect?: TripWhereUniqueInput | TripWhereUniqueInput[]
     delete?: TripWhereUniqueInput | TripWhereUniqueInput[]
@@ -13229,6 +15024,7 @@ export namespace Prisma {
     create?: XOR<CircleMemberCreateWithoutUserInput, CircleMemberUncheckedCreateWithoutUserInput> | CircleMemberCreateWithoutUserInput[] | CircleMemberUncheckedCreateWithoutUserInput[]
     connectOrCreate?: CircleMemberCreateOrConnectWithoutUserInput | CircleMemberCreateOrConnectWithoutUserInput[]
     upsert?: CircleMemberUpsertWithWhereUniqueWithoutUserInput | CircleMemberUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CircleMemberCreateManyUserInputEnvelope
     set?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
     disconnect?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
     delete?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
@@ -13242,6 +15038,7 @@ export namespace Prisma {
     create?: XOR<CircleCreateWithoutOwnerInput, CircleUncheckedCreateWithoutOwnerInput> | CircleCreateWithoutOwnerInput[] | CircleUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: CircleCreateOrConnectWithoutOwnerInput | CircleCreateOrConnectWithoutOwnerInput[]
     upsert?: CircleUpsertWithWhereUniqueWithoutOwnerInput | CircleUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: CircleCreateManyOwnerInputEnvelope
     set?: CircleWhereUniqueInput | CircleWhereUniqueInput[]
     disconnect?: CircleWhereUniqueInput | CircleWhereUniqueInput[]
     delete?: CircleWhereUniqueInput | CircleWhereUniqueInput[]
@@ -13255,6 +15052,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutUserInput, MessageUncheckedCreateWithoutUserInput> | MessageCreateWithoutUserInput[] | MessageUncheckedCreateWithoutUserInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutUserInput | MessageCreateOrConnectWithoutUserInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutUserInput | MessageUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MessageCreateManyUserInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13268,6 +15066,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutRecipientInput, MessageUncheckedCreateWithoutRecipientInput> | MessageCreateWithoutRecipientInput[] | MessageUncheckedCreateWithoutRecipientInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutRecipientInput | MessageCreateOrConnectWithoutRecipientInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutRecipientInput | MessageUpsertWithWhereUniqueWithoutRecipientInput[]
+    createMany?: MessageCreateManyRecipientInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13281,6 +15080,7 @@ export namespace Prisma {
     create?: XOR<ReviewCreateWithoutUserInput, ReviewUncheckedCreateWithoutUserInput> | ReviewCreateWithoutUserInput[] | ReviewUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReviewCreateOrConnectWithoutUserInput | ReviewCreateOrConnectWithoutUserInput[]
     upsert?: ReviewUpsertWithWhereUniqueWithoutUserInput | ReviewUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ReviewCreateManyUserInputEnvelope
     set?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
     disconnect?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
     delete?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
@@ -13293,6 +15093,7 @@ export namespace Prisma {
   export type BookingCreateNestedManyWithoutTripInput = {
     create?: XOR<BookingCreateWithoutTripInput, BookingUncheckedCreateWithoutTripInput> | BookingCreateWithoutTripInput[] | BookingUncheckedCreateWithoutTripInput[]
     connectOrCreate?: BookingCreateOrConnectWithoutTripInput | BookingCreateOrConnectWithoutTripInput[]
+    createMany?: BookingCreateManyTripInputEnvelope
     connect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
   }
 
@@ -13311,30 +15112,35 @@ export namespace Prisma {
   export type MessageCreateNestedManyWithoutTripInput = {
     create?: XOR<MessageCreateWithoutTripInput, MessageUncheckedCreateWithoutTripInput> | MessageCreateWithoutTripInput[] | MessageUncheckedCreateWithoutTripInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutTripInput | MessageCreateOrConnectWithoutTripInput[]
+    createMany?: MessageCreateManyTripInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
   export type ReviewCreateNestedManyWithoutTripInput = {
     create?: XOR<ReviewCreateWithoutTripInput, ReviewUncheckedCreateWithoutTripInput> | ReviewCreateWithoutTripInput[] | ReviewUncheckedCreateWithoutTripInput[]
     connectOrCreate?: ReviewCreateOrConnectWithoutTripInput | ReviewCreateOrConnectWithoutTripInput[]
+    createMany?: ReviewCreateManyTripInputEnvelope
     connect?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
   }
 
   export type BookingUncheckedCreateNestedManyWithoutTripInput = {
     create?: XOR<BookingCreateWithoutTripInput, BookingUncheckedCreateWithoutTripInput> | BookingCreateWithoutTripInput[] | BookingUncheckedCreateWithoutTripInput[]
     connectOrCreate?: BookingCreateOrConnectWithoutTripInput | BookingCreateOrConnectWithoutTripInput[]
+    createMany?: BookingCreateManyTripInputEnvelope
     connect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
   }
 
   export type MessageUncheckedCreateNestedManyWithoutTripInput = {
     create?: XOR<MessageCreateWithoutTripInput, MessageUncheckedCreateWithoutTripInput> | MessageCreateWithoutTripInput[] | MessageUncheckedCreateWithoutTripInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutTripInput | MessageCreateOrConnectWithoutTripInput[]
+    createMany?: MessageCreateManyTripInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
   export type ReviewUncheckedCreateNestedManyWithoutTripInput = {
     create?: XOR<ReviewCreateWithoutTripInput, ReviewUncheckedCreateWithoutTripInput> | ReviewCreateWithoutTripInput[] | ReviewUncheckedCreateWithoutTripInput[]
     connectOrCreate?: ReviewCreateOrConnectWithoutTripInput | ReviewCreateOrConnectWithoutTripInput[]
+    createMany?: ReviewCreateManyTripInputEnvelope
     connect?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
   }
 
@@ -13382,6 +15188,7 @@ export namespace Prisma {
     create?: XOR<BookingCreateWithoutTripInput, BookingUncheckedCreateWithoutTripInput> | BookingCreateWithoutTripInput[] | BookingUncheckedCreateWithoutTripInput[]
     connectOrCreate?: BookingCreateOrConnectWithoutTripInput | BookingCreateOrConnectWithoutTripInput[]
     upsert?: BookingUpsertWithWhereUniqueWithoutTripInput | BookingUpsertWithWhereUniqueWithoutTripInput[]
+    createMany?: BookingCreateManyTripInputEnvelope
     set?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
     disconnect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
     delete?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
@@ -13415,6 +15222,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutTripInput, MessageUncheckedCreateWithoutTripInput> | MessageCreateWithoutTripInput[] | MessageUncheckedCreateWithoutTripInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutTripInput | MessageCreateOrConnectWithoutTripInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutTripInput | MessageUpsertWithWhereUniqueWithoutTripInput[]
+    createMany?: MessageCreateManyTripInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13428,6 +15236,7 @@ export namespace Prisma {
     create?: XOR<ReviewCreateWithoutTripInput, ReviewUncheckedCreateWithoutTripInput> | ReviewCreateWithoutTripInput[] | ReviewUncheckedCreateWithoutTripInput[]
     connectOrCreate?: ReviewCreateOrConnectWithoutTripInput | ReviewCreateOrConnectWithoutTripInput[]
     upsert?: ReviewUpsertWithWhereUniqueWithoutTripInput | ReviewUpsertWithWhereUniqueWithoutTripInput[]
+    createMany?: ReviewCreateManyTripInputEnvelope
     set?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
     disconnect?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
     delete?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
@@ -13441,6 +15250,7 @@ export namespace Prisma {
     create?: XOR<BookingCreateWithoutTripInput, BookingUncheckedCreateWithoutTripInput> | BookingCreateWithoutTripInput[] | BookingUncheckedCreateWithoutTripInput[]
     connectOrCreate?: BookingCreateOrConnectWithoutTripInput | BookingCreateOrConnectWithoutTripInput[]
     upsert?: BookingUpsertWithWhereUniqueWithoutTripInput | BookingUpsertWithWhereUniqueWithoutTripInput[]
+    createMany?: BookingCreateManyTripInputEnvelope
     set?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
     disconnect?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
     delete?: BookingWhereUniqueInput | BookingWhereUniqueInput[]
@@ -13454,6 +15264,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutTripInput, MessageUncheckedCreateWithoutTripInput> | MessageCreateWithoutTripInput[] | MessageUncheckedCreateWithoutTripInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutTripInput | MessageCreateOrConnectWithoutTripInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutTripInput | MessageUpsertWithWhereUniqueWithoutTripInput[]
+    createMany?: MessageCreateManyTripInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13467,6 +15278,7 @@ export namespace Prisma {
     create?: XOR<ReviewCreateWithoutTripInput, ReviewUncheckedCreateWithoutTripInput> | ReviewCreateWithoutTripInput[] | ReviewUncheckedCreateWithoutTripInput[]
     connectOrCreate?: ReviewCreateOrConnectWithoutTripInput | ReviewCreateOrConnectWithoutTripInput[]
     upsert?: ReviewUpsertWithWhereUniqueWithoutTripInput | ReviewUpsertWithWhereUniqueWithoutTripInput[]
+    createMany?: ReviewCreateManyTripInputEnvelope
     set?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
     disconnect?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
     delete?: ReviewWhereUniqueInput | ReviewWhereUniqueInput[]
@@ -13488,6 +15300,18 @@ export namespace Prisma {
     connect?: TripWhereUniqueInput
   }
 
+  export type PaymentCreateNestedOneWithoutBookingInput = {
+    create?: XOR<PaymentCreateWithoutBookingInput, PaymentUncheckedCreateWithoutBookingInput>
+    connectOrCreate?: PaymentCreateOrConnectWithoutBookingInput
+    connect?: PaymentWhereUniqueInput
+  }
+
+  export type PaymentUncheckedCreateNestedOneWithoutBookingInput = {
+    create?: XOR<PaymentCreateWithoutBookingInput, PaymentUncheckedCreateWithoutBookingInput>
+    connectOrCreate?: PaymentCreateOrConnectWithoutBookingInput
+    connect?: PaymentWhereUniqueInput
+  }
+
   export type UserUpdateOneRequiredWithoutBookingsNestedInput = {
     create?: XOR<UserCreateWithoutBookingsInput, UserUncheckedCreateWithoutBookingsInput>
     connectOrCreate?: UserCreateOrConnectWithoutBookingsInput
@@ -13504,6 +15328,40 @@ export namespace Prisma {
     update?: XOR<XOR<TripUpdateToOneWithWhereWithoutBookingsInput, TripUpdateWithoutBookingsInput>, TripUncheckedUpdateWithoutBookingsInput>
   }
 
+  export type PaymentUpdateOneWithoutBookingNestedInput = {
+    create?: XOR<PaymentCreateWithoutBookingInput, PaymentUncheckedCreateWithoutBookingInput>
+    connectOrCreate?: PaymentCreateOrConnectWithoutBookingInput
+    upsert?: PaymentUpsertWithoutBookingInput
+    disconnect?: PaymentWhereInput | boolean
+    delete?: PaymentWhereInput | boolean
+    connect?: PaymentWhereUniqueInput
+    update?: XOR<XOR<PaymentUpdateToOneWithWhereWithoutBookingInput, PaymentUpdateWithoutBookingInput>, PaymentUncheckedUpdateWithoutBookingInput>
+  }
+
+  export type PaymentUncheckedUpdateOneWithoutBookingNestedInput = {
+    create?: XOR<PaymentCreateWithoutBookingInput, PaymentUncheckedCreateWithoutBookingInput>
+    connectOrCreate?: PaymentCreateOrConnectWithoutBookingInput
+    upsert?: PaymentUpsertWithoutBookingInput
+    disconnect?: PaymentWhereInput | boolean
+    delete?: PaymentWhereInput | boolean
+    connect?: PaymentWhereUniqueInput
+    update?: XOR<XOR<PaymentUpdateToOneWithWhereWithoutBookingInput, PaymentUpdateWithoutBookingInput>, PaymentUncheckedUpdateWithoutBookingInput>
+  }
+
+  export type BookingCreateNestedOneWithoutPaymentInput = {
+    create?: XOR<BookingCreateWithoutPaymentInput, BookingUncheckedCreateWithoutPaymentInput>
+    connectOrCreate?: BookingCreateOrConnectWithoutPaymentInput
+    connect?: BookingWhereUniqueInput
+  }
+
+  export type BookingUpdateOneRequiredWithoutPaymentNestedInput = {
+    create?: XOR<BookingCreateWithoutPaymentInput, BookingUncheckedCreateWithoutPaymentInput>
+    connectOrCreate?: BookingCreateOrConnectWithoutPaymentInput
+    upsert?: BookingUpsertWithoutPaymentInput
+    connect?: BookingWhereUniqueInput
+    update?: XOR<XOR<BookingUpdateToOneWithWhereWithoutPaymentInput, BookingUpdateWithoutPaymentInput>, BookingUncheckedUpdateWithoutPaymentInput>
+  }
+
   export type UserCreateNestedOneWithoutOwnedCirclesInput = {
     create?: XOR<UserCreateWithoutOwnedCirclesInput, UserUncheckedCreateWithoutOwnedCirclesInput>
     connectOrCreate?: UserCreateOrConnectWithoutOwnedCirclesInput
@@ -13513,36 +15371,42 @@ export namespace Prisma {
   export type CircleMemberCreateNestedManyWithoutCircleInput = {
     create?: XOR<CircleMemberCreateWithoutCircleInput, CircleMemberUncheckedCreateWithoutCircleInput> | CircleMemberCreateWithoutCircleInput[] | CircleMemberUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: CircleMemberCreateOrConnectWithoutCircleInput | CircleMemberCreateOrConnectWithoutCircleInput[]
+    createMany?: CircleMemberCreateManyCircleInputEnvelope
     connect?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
   }
 
   export type TripCreateNestedManyWithoutCircleInput = {
     create?: XOR<TripCreateWithoutCircleInput, TripUncheckedCreateWithoutCircleInput> | TripCreateWithoutCircleInput[] | TripUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: TripCreateOrConnectWithoutCircleInput | TripCreateOrConnectWithoutCircleInput[]
+    createMany?: TripCreateManyCircleInputEnvelope
     connect?: TripWhereUniqueInput | TripWhereUniqueInput[]
   }
 
   export type MessageCreateNestedManyWithoutCircleInput = {
     create?: XOR<MessageCreateWithoutCircleInput, MessageUncheckedCreateWithoutCircleInput> | MessageCreateWithoutCircleInput[] | MessageUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutCircleInput | MessageCreateOrConnectWithoutCircleInput[]
+    createMany?: MessageCreateManyCircleInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
   export type CircleMemberUncheckedCreateNestedManyWithoutCircleInput = {
     create?: XOR<CircleMemberCreateWithoutCircleInput, CircleMemberUncheckedCreateWithoutCircleInput> | CircleMemberCreateWithoutCircleInput[] | CircleMemberUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: CircleMemberCreateOrConnectWithoutCircleInput | CircleMemberCreateOrConnectWithoutCircleInput[]
+    createMany?: CircleMemberCreateManyCircleInputEnvelope
     connect?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
   }
 
   export type TripUncheckedCreateNestedManyWithoutCircleInput = {
     create?: XOR<TripCreateWithoutCircleInput, TripUncheckedCreateWithoutCircleInput> | TripCreateWithoutCircleInput[] | TripUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: TripCreateOrConnectWithoutCircleInput | TripCreateOrConnectWithoutCircleInput[]
+    createMany?: TripCreateManyCircleInputEnvelope
     connect?: TripWhereUniqueInput | TripWhereUniqueInput[]
   }
 
   export type MessageUncheckedCreateNestedManyWithoutCircleInput = {
     create?: XOR<MessageCreateWithoutCircleInput, MessageUncheckedCreateWithoutCircleInput> | MessageCreateWithoutCircleInput[] | MessageUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutCircleInput | MessageCreateOrConnectWithoutCircleInput[]
+    createMany?: MessageCreateManyCircleInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
@@ -13558,6 +15422,7 @@ export namespace Prisma {
     create?: XOR<CircleMemberCreateWithoutCircleInput, CircleMemberUncheckedCreateWithoutCircleInput> | CircleMemberCreateWithoutCircleInput[] | CircleMemberUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: CircleMemberCreateOrConnectWithoutCircleInput | CircleMemberCreateOrConnectWithoutCircleInput[]
     upsert?: CircleMemberUpsertWithWhereUniqueWithoutCircleInput | CircleMemberUpsertWithWhereUniqueWithoutCircleInput[]
+    createMany?: CircleMemberCreateManyCircleInputEnvelope
     set?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
     disconnect?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
     delete?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
@@ -13571,6 +15436,7 @@ export namespace Prisma {
     create?: XOR<TripCreateWithoutCircleInput, TripUncheckedCreateWithoutCircleInput> | TripCreateWithoutCircleInput[] | TripUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: TripCreateOrConnectWithoutCircleInput | TripCreateOrConnectWithoutCircleInput[]
     upsert?: TripUpsertWithWhereUniqueWithoutCircleInput | TripUpsertWithWhereUniqueWithoutCircleInput[]
+    createMany?: TripCreateManyCircleInputEnvelope
     set?: TripWhereUniqueInput | TripWhereUniqueInput[]
     disconnect?: TripWhereUniqueInput | TripWhereUniqueInput[]
     delete?: TripWhereUniqueInput | TripWhereUniqueInput[]
@@ -13584,6 +15450,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutCircleInput, MessageUncheckedCreateWithoutCircleInput> | MessageCreateWithoutCircleInput[] | MessageUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutCircleInput | MessageCreateOrConnectWithoutCircleInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutCircleInput | MessageUpsertWithWhereUniqueWithoutCircleInput[]
+    createMany?: MessageCreateManyCircleInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13597,6 +15464,7 @@ export namespace Prisma {
     create?: XOR<CircleMemberCreateWithoutCircleInput, CircleMemberUncheckedCreateWithoutCircleInput> | CircleMemberCreateWithoutCircleInput[] | CircleMemberUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: CircleMemberCreateOrConnectWithoutCircleInput | CircleMemberCreateOrConnectWithoutCircleInput[]
     upsert?: CircleMemberUpsertWithWhereUniqueWithoutCircleInput | CircleMemberUpsertWithWhereUniqueWithoutCircleInput[]
+    createMany?: CircleMemberCreateManyCircleInputEnvelope
     set?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
     disconnect?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
     delete?: CircleMemberWhereUniqueInput | CircleMemberWhereUniqueInput[]
@@ -13610,6 +15478,7 @@ export namespace Prisma {
     create?: XOR<TripCreateWithoutCircleInput, TripUncheckedCreateWithoutCircleInput> | TripCreateWithoutCircleInput[] | TripUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: TripCreateOrConnectWithoutCircleInput | TripCreateOrConnectWithoutCircleInput[]
     upsert?: TripUpsertWithWhereUniqueWithoutCircleInput | TripUpsertWithWhereUniqueWithoutCircleInput[]
+    createMany?: TripCreateManyCircleInputEnvelope
     set?: TripWhereUniqueInput | TripWhereUniqueInput[]
     disconnect?: TripWhereUniqueInput | TripWhereUniqueInput[]
     delete?: TripWhereUniqueInput | TripWhereUniqueInput[]
@@ -13623,6 +15492,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutCircleInput, MessageUncheckedCreateWithoutCircleInput> | MessageCreateWithoutCircleInput[] | MessageUncheckedCreateWithoutCircleInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutCircleInput | MessageCreateOrConnectWithoutCircleInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutCircleInput | MessageUpsertWithWhereUniqueWithoutCircleInput[]
+    createMany?: MessageCreateManyCircleInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13663,12 +15533,14 @@ export namespace Prisma {
   export type MessageCreateNestedManyWithoutOrganizerInput = {
     create?: XOR<MessageCreateWithoutOrganizerInput, MessageUncheckedCreateWithoutOrganizerInput> | MessageCreateWithoutOrganizerInput[] | MessageUncheckedCreateWithoutOrganizerInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutOrganizerInput | MessageCreateOrConnectWithoutOrganizerInput[]
+    createMany?: MessageCreateManyOrganizerInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
   export type MessageUncheckedCreateNestedManyWithoutOrganizerInput = {
     create?: XOR<MessageCreateWithoutOrganizerInput, MessageUncheckedCreateWithoutOrganizerInput> | MessageCreateWithoutOrganizerInput[] | MessageUncheckedCreateWithoutOrganizerInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutOrganizerInput | MessageCreateOrConnectWithoutOrganizerInput[]
+    createMany?: MessageCreateManyOrganizerInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
@@ -13676,6 +15548,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutOrganizerInput, MessageUncheckedCreateWithoutOrganizerInput> | MessageCreateWithoutOrganizerInput[] | MessageUncheckedCreateWithoutOrganizerInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutOrganizerInput | MessageCreateOrConnectWithoutOrganizerInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutOrganizerInput | MessageUpsertWithWhereUniqueWithoutOrganizerInput[]
+    createMany?: MessageCreateManyOrganizerInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13689,6 +15562,7 @@ export namespace Prisma {
     create?: XOR<MessageCreateWithoutOrganizerInput, MessageUncheckedCreateWithoutOrganizerInput> | MessageCreateWithoutOrganizerInput[] | MessageUncheckedCreateWithoutOrganizerInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutOrganizerInput | MessageCreateOrConnectWithoutOrganizerInput[]
     upsert?: MessageUpsertWithWhereUniqueWithoutOrganizerInput | MessageUpsertWithWhereUniqueWithoutOrganizerInput[]
+    createMany?: MessageCreateManyOrganizerInputEnvelope
     set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
     delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
@@ -13810,8 +15684,8 @@ export namespace Prisma {
 
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -13824,8 +15698,8 @@ export namespace Prisma {
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -13838,8 +15712,8 @@ export namespace Prisma {
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -13849,8 +15723,8 @@ export namespace Prisma {
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -13866,8 +15740,8 @@ export namespace Prisma {
 
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -13877,8 +15751,8 @@ export namespace Prisma {
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -13894,8 +15768,8 @@ export namespace Prisma {
 
   export type NestedIntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -13905,8 +15779,8 @@ export namespace Prisma {
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -13919,8 +15793,8 @@ export namespace Prisma {
 
   export type NestedFloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -13930,8 +15804,8 @@ export namespace Prisma {
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -13946,8 +15820,8 @@ export namespace Prisma {
 
   export type NestedFloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -13957,8 +15831,8 @@ export namespace Prisma {
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -13973,8 +15847,8 @@ export namespace Prisma {
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -13989,8 +15863,8 @@ export namespace Prisma {
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -14011,8 +15885,8 @@ export namespace Prisma {
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -14027,8 +15901,8 @@ export namespace Prisma {
 
   export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -14045,12 +15919,12 @@ export namespace Prisma {
     id?: string
     date: Date | string
     guests: number
-    totalPrice: number
+    totalAmount: number
     status?: string
-    paymentStatus?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     trip: TripCreateNestedOneWithoutBookingsInput
+    payment?: PaymentCreateNestedOneWithoutBookingInput
   }
 
   export type BookingUncheckedCreateWithoutUserInput = {
@@ -14058,16 +15932,21 @@ export namespace Prisma {
     tripId: string
     date: Date | string
     guests: number
-    totalPrice: number
+    totalAmount: number
     status?: string
-    paymentStatus?: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    payment?: PaymentUncheckedCreateNestedOneWithoutBookingInput
   }
 
   export type BookingCreateOrConnectWithoutUserInput = {
     where: BookingWhereUniqueInput
     create: XOR<BookingCreateWithoutUserInput, BookingUncheckedCreateWithoutUserInput>
+  }
+
+  export type BookingCreateManyUserInputEnvelope = {
+    data: BookingCreateManyUserInput | BookingCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type TripCreateWithoutCreatorInput = {
@@ -14177,6 +16056,11 @@ export namespace Prisma {
     create: XOR<TripCreateWithoutCreatorInput, TripUncheckedCreateWithoutCreatorInput>
   }
 
+  export type TripCreateManyCreatorInputEnvelope = {
+    data: TripCreateManyCreatorInput | TripCreateManyCreatorInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CircleMemberCreateWithoutUserInput = {
     id?: string
     joinedAt?: Date | string
@@ -14192,6 +16076,11 @@ export namespace Prisma {
   export type CircleMemberCreateOrConnectWithoutUserInput = {
     where: CircleMemberWhereUniqueInput
     create: XOR<CircleMemberCreateWithoutUserInput, CircleMemberUncheckedCreateWithoutUserInput>
+  }
+
+  export type CircleMemberCreateManyUserInputEnvelope = {
+    data: CircleMemberCreateManyUserInput | CircleMemberCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type CircleCreateWithoutOwnerInput = {
@@ -14223,6 +16112,11 @@ export namespace Prisma {
     create: XOR<CircleCreateWithoutOwnerInput, CircleUncheckedCreateWithoutOwnerInput>
   }
 
+  export type CircleCreateManyOwnerInputEnvelope = {
+    data: CircleCreateManyOwnerInput | CircleCreateManyOwnerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type MessageCreateWithoutUserInput = {
     id?: string
     content: string
@@ -14250,6 +16144,11 @@ export namespace Prisma {
   export type MessageCreateOrConnectWithoutUserInput = {
     where: MessageWhereUniqueInput
     create: XOR<MessageCreateWithoutUserInput, MessageUncheckedCreateWithoutUserInput>
+  }
+
+  export type MessageCreateManyUserInputEnvelope = {
+    data: MessageCreateManyUserInput | MessageCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type MessageCreateWithoutRecipientInput = {
@@ -14281,6 +16180,11 @@ export namespace Prisma {
     create: XOR<MessageCreateWithoutRecipientInput, MessageUncheckedCreateWithoutRecipientInput>
   }
 
+  export type MessageCreateManyRecipientInputEnvelope = {
+    data: MessageCreateManyRecipientInput | MessageCreateManyRecipientInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ReviewCreateWithoutUserInput = {
     id?: string
     rating: number
@@ -14302,6 +16206,11 @@ export namespace Prisma {
   export type ReviewCreateOrConnectWithoutUserInput = {
     where: ReviewWhereUniqueInput
     create: XOR<ReviewCreateWithoutUserInput, ReviewUncheckedCreateWithoutUserInput>
+  }
+
+  export type ReviewCreateManyUserInputEnvelope = {
+    data: ReviewCreateManyUserInput | ReviewCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type BookingUpsertWithWhereUniqueWithoutUserInput = {
@@ -14329,9 +16238,8 @@ export namespace Prisma {
     tripId?: StringFilter<"Booking"> | string
     date?: DateTimeFilter<"Booking"> | Date | string
     guests?: IntFilter<"Booking"> | number
-    totalPrice?: IntFilter<"Booking"> | number
+    totalAmount?: IntFilter<"Booking"> | number
     status?: StringFilter<"Booking"> | string
-    paymentStatus?: StringFilter<"Booking"> | string
     createdAt?: DateTimeFilter<"Booking"> | Date | string
     updatedAt?: DateTimeFilter<"Booking"> | Date | string
   }
@@ -14540,12 +16448,12 @@ export namespace Prisma {
     id?: string
     date: Date | string
     guests: number
-    totalPrice: number
+    totalAmount: number
     status?: string
-    paymentStatus?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutBookingsInput
+    payment?: PaymentCreateNestedOneWithoutBookingInput
   }
 
   export type BookingUncheckedCreateWithoutTripInput = {
@@ -14553,16 +16461,21 @@ export namespace Prisma {
     userId: string
     date: Date | string
     guests: number
-    totalPrice: number
+    totalAmount: number
     status?: string
-    paymentStatus?: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    payment?: PaymentUncheckedCreateNestedOneWithoutBookingInput
   }
 
   export type BookingCreateOrConnectWithoutTripInput = {
     where: BookingWhereUniqueInput
     create: XOR<BookingCreateWithoutTripInput, BookingUncheckedCreateWithoutTripInput>
+  }
+
+  export type BookingCreateManyTripInputEnvelope = {
+    data: BookingCreateManyTripInput | BookingCreateManyTripInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserCreateWithoutCreatedTripsInput = {
@@ -14664,6 +16577,11 @@ export namespace Prisma {
     create: XOR<MessageCreateWithoutTripInput, MessageUncheckedCreateWithoutTripInput>
   }
 
+  export type MessageCreateManyTripInputEnvelope = {
+    data: MessageCreateManyTripInput | MessageCreateManyTripInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ReviewCreateWithoutTripInput = {
     id?: string
     rating: number
@@ -14685,6 +16603,11 @@ export namespace Prisma {
   export type ReviewCreateOrConnectWithoutTripInput = {
     where: ReviewWhereUniqueInput
     create: XOR<ReviewCreateWithoutTripInput, ReviewUncheckedCreateWithoutTripInput>
+  }
+
+  export type ReviewCreateManyTripInputEnvelope = {
+    data: ReviewCreateManyTripInput | ReviewCreateManyTripInput[]
+    skipDuplicates?: boolean
   }
 
   export type BookingUpsertWithWhereUniqueWithoutTripInput = {
@@ -14965,6 +16888,35 @@ export namespace Prisma {
     create: XOR<TripCreateWithoutBookingsInput, TripUncheckedCreateWithoutBookingsInput>
   }
 
+  export type PaymentCreateWithoutBookingInput = {
+    id?: string
+    amount: number
+    currency?: string
+    provider: string
+    transactionId?: string | null
+    status: string
+    metadata?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentUncheckedCreateWithoutBookingInput = {
+    id?: string
+    amount: number
+    currency?: string
+    provider: string
+    transactionId?: string | null
+    status: string
+    metadata?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutBookingInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutBookingInput, PaymentUncheckedCreateWithoutBookingInput>
+  }
+
   export type UserUpsertWithoutBookingsInput = {
     update: XOR<UserUpdateWithoutBookingsInput, UserUncheckedUpdateWithoutBookingsInput>
     create: XOR<UserCreateWithoutBookingsInput, UserUncheckedCreateWithoutBookingsInput>
@@ -15125,6 +17077,105 @@ export namespace Prisma {
     reviews?: ReviewUncheckedUpdateManyWithoutTripNestedInput
   }
 
+  export type PaymentUpsertWithoutBookingInput = {
+    update: XOR<PaymentUpdateWithoutBookingInput, PaymentUncheckedUpdateWithoutBookingInput>
+    create: XOR<PaymentCreateWithoutBookingInput, PaymentUncheckedCreateWithoutBookingInput>
+    where?: PaymentWhereInput
+  }
+
+  export type PaymentUpdateToOneWithWhereWithoutBookingInput = {
+    where?: PaymentWhereInput
+    data: XOR<PaymentUpdateWithoutBookingInput, PaymentUncheckedUpdateWithoutBookingInput>
+  }
+
+  export type PaymentUpdateWithoutBookingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateWithoutBookingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BookingCreateWithoutPaymentInput = {
+    id?: string
+    date: Date | string
+    guests: number
+    totalAmount: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutBookingsInput
+    trip: TripCreateNestedOneWithoutBookingsInput
+  }
+
+  export type BookingUncheckedCreateWithoutPaymentInput = {
+    id?: string
+    userId: string
+    tripId: string
+    date: Date | string
+    guests: number
+    totalAmount: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BookingCreateOrConnectWithoutPaymentInput = {
+    where: BookingWhereUniqueInput
+    create: XOR<BookingCreateWithoutPaymentInput, BookingUncheckedCreateWithoutPaymentInput>
+  }
+
+  export type BookingUpsertWithoutPaymentInput = {
+    update: XOR<BookingUpdateWithoutPaymentInput, BookingUncheckedUpdateWithoutPaymentInput>
+    create: XOR<BookingCreateWithoutPaymentInput, BookingUncheckedCreateWithoutPaymentInput>
+    where?: BookingWhereInput
+  }
+
+  export type BookingUpdateToOneWithWhereWithoutPaymentInput = {
+    where?: BookingWhereInput
+    data: XOR<BookingUpdateWithoutPaymentInput, BookingUncheckedUpdateWithoutPaymentInput>
+  }
+
+  export type BookingUpdateWithoutPaymentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    guests?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutBookingsNestedInput
+    trip?: TripUpdateOneRequiredWithoutBookingsNestedInput
+  }
+
+  export type BookingUncheckedUpdateWithoutPaymentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    tripId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    guests?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserCreateWithoutOwnedCirclesInput = {
     id?: string
     name?: string | null
@@ -15181,6 +17232,11 @@ export namespace Prisma {
   export type CircleMemberCreateOrConnectWithoutCircleInput = {
     where: CircleMemberWhereUniqueInput
     create: XOR<CircleMemberCreateWithoutCircleInput, CircleMemberUncheckedCreateWithoutCircleInput>
+  }
+
+  export type CircleMemberCreateManyCircleInputEnvelope = {
+    data: CircleMemberCreateManyCircleInput | CircleMemberCreateManyCircleInput[]
+    skipDuplicates?: boolean
   }
 
   export type TripCreateWithoutCircleInput = {
@@ -15290,6 +17346,11 @@ export namespace Prisma {
     create: XOR<TripCreateWithoutCircleInput, TripUncheckedCreateWithoutCircleInput>
   }
 
+  export type TripCreateManyCircleInputEnvelope = {
+    data: TripCreateManyCircleInput | TripCreateManyCircleInput[]
+    skipDuplicates?: boolean
+  }
+
   export type MessageCreateWithoutCircleInput = {
     id?: string
     content: string
@@ -15317,6 +17378,11 @@ export namespace Prisma {
   export type MessageCreateOrConnectWithoutCircleInput = {
     where: MessageWhereUniqueInput
     create: XOR<MessageCreateWithoutCircleInput, MessageUncheckedCreateWithoutCircleInput>
+  }
+
+  export type MessageCreateManyCircleInputEnvelope = {
+    data: MessageCreateManyCircleInput | MessageCreateManyCircleInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutOwnedCirclesInput = {
@@ -15593,6 +17659,11 @@ export namespace Prisma {
   export type MessageCreateOrConnectWithoutOrganizerInput = {
     where: MessageWhereUniqueInput
     create: XOR<MessageCreateWithoutOrganizerInput, MessageUncheckedCreateWithoutOrganizerInput>
+  }
+
+  export type MessageCreateManyOrganizerInputEnvelope = {
+    data: MessageCreateManyOrganizerInput | MessageCreateManyOrganizerInput[]
+    skipDuplicates?: boolean
   }
 
   export type MessageUpsertWithWhereUniqueWithoutOrganizerInput = {
@@ -16491,16 +18562,123 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutTripNestedInput
   }
 
+  export type BookingCreateManyUserInput = {
+    id?: string
+    tripId: string
+    date: Date | string
+    guests: number
+    totalAmount: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TripCreateManyCreatorInput = {
+    id?: string
+    title: string
+    description: string
+    image?: string | null
+    gallery?: string | null
+    location: string
+    duration?: string | null
+    durationDays?: number
+    rating?: number
+    reviewCount?: number
+    price?: number
+    difficulty?: string
+    highlights?: string | null
+    itinerary?: string | null
+    inclusions?: string | null
+    exclusions?: string | null
+    bestTime?: string | null
+    tripType?: string | null
+    summitHeight?: string | null
+    region?: string | null
+    placesOfInterest?: string | null
+    routeImage?: string | null
+    route?: string | null
+    requirements?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    isPrivate?: boolean
+    isTest?: boolean
+    activities?: string | null
+    capacity?: number | null
+    startingLocation?: string | null
+    returnLocation?: string | null
+    accommodation?: string | null
+    platformFee?: number | null
+    discountAmount?: number | null
+    tourGuideDetails?: string | null
+    tourGuidePhoto?: string | null
+    cancellationPolicy?: string | null
+    termsAndConditions?: string | null
+    views?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: string
+    deletedAt?: Date | string | null
+    circleId?: string | null
+  }
+
+  export type CircleMemberCreateManyUserInput = {
+    id?: string
+    circleId: string
+    joinedAt?: Date | string
+  }
+
+  export type CircleCreateManyOwnerInput = {
+    id?: string
+    name: string
+    description: string
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MessageCreateManyUserInput = {
+    id?: string
+    content: string
+    createdAt?: Date | string
+    isRead?: boolean
+    sender: string
+    tripId?: string | null
+    circleId?: string | null
+    organizerId?: string | null
+    recipientId?: string | null
+  }
+
+  export type MessageCreateManyRecipientInput = {
+    id?: string
+    content: string
+    createdAt?: Date | string
+    isRead?: boolean
+    sender: string
+    tripId?: string | null
+    circleId?: string | null
+    organizerId?: string | null
+    userId?: string | null
+  }
+
+  export type ReviewCreateManyUserInput = {
+    id?: string
+    rating: number
+    content: string
+    tripId?: string | null
+    isFeatured?: boolean
+    createdAt?: Date | string
+  }
+
   export type BookingUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trip?: TripUpdateOneRequiredWithoutBookingsNestedInput
+    payment?: PaymentUpdateOneWithoutBookingNestedInput
   }
 
   export type BookingUncheckedUpdateWithoutUserInput = {
@@ -16508,11 +18686,11 @@ export namespace Prisma {
     tripId?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment?: PaymentUncheckedUpdateOneWithoutBookingNestedInput
   }
 
   export type BookingUncheckedUpdateManyWithoutUserInput = {
@@ -16520,9 +18698,8 @@ export namespace Prisma {
     tripId?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16827,16 +19004,48 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type BookingCreateManyTripInput = {
+    id?: string
+    userId: string
+    date: Date | string
+    guests: number
+    totalAmount: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MessageCreateManyTripInput = {
+    id?: string
+    content: string
+    createdAt?: Date | string
+    isRead?: boolean
+    sender: string
+    circleId?: string | null
+    organizerId?: string | null
+    userId?: string | null
+    recipientId?: string | null
+  }
+
+  export type ReviewCreateManyTripInput = {
+    id?: string
+    rating: number
+    content: string
+    userId: string
+    isFeatured?: boolean
+    createdAt?: Date | string
+  }
+
   export type BookingUpdateWithoutTripInput = {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutBookingsNestedInput
+    payment?: PaymentUpdateOneWithoutBookingNestedInput
   }
 
   export type BookingUncheckedUpdateWithoutTripInput = {
@@ -16844,11 +19053,11 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment?: PaymentUncheckedUpdateOneWithoutBookingNestedInput
   }
 
   export type BookingUncheckedUpdateManyWithoutTripInput = {
@@ -16856,9 +19065,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     guests?: IntFieldUpdateOperationsInput | number
-    totalPrice?: IntFieldUpdateOperationsInput | number
+    totalAmount?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    paymentStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16924,6 +19132,72 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     isFeatured?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CircleMemberCreateManyCircleInput = {
+    id?: string
+    userId: string
+    joinedAt?: Date | string
+  }
+
+  export type TripCreateManyCircleInput = {
+    id?: string
+    title: string
+    description: string
+    image?: string | null
+    gallery?: string | null
+    location: string
+    duration?: string | null
+    durationDays?: number
+    rating?: number
+    reviewCount?: number
+    price?: number
+    difficulty?: string
+    highlights?: string | null
+    itinerary?: string | null
+    inclusions?: string | null
+    exclusions?: string | null
+    bestTime?: string | null
+    tripType?: string | null
+    summitHeight?: string | null
+    region?: string | null
+    placesOfInterest?: string | null
+    routeImage?: string | null
+    route?: string | null
+    requirements?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    isPrivate?: boolean
+    isTest?: boolean
+    activities?: string | null
+    capacity?: number | null
+    startingLocation?: string | null
+    returnLocation?: string | null
+    accommodation?: string | null
+    platformFee?: number | null
+    discountAmount?: number | null
+    tourGuideDetails?: string | null
+    tourGuidePhoto?: string | null
+    cancellationPolicy?: string | null
+    termsAndConditions?: string | null
+    views?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: string
+    deletedAt?: Date | string | null
+    creatorId?: string | null
+  }
+
+  export type MessageCreateManyCircleInput = {
+    id?: string
+    content: string
+    createdAt?: Date | string
+    isRead?: boolean
+    sender: string
+    tripId?: string | null
+    organizerId?: string | null
+    userId?: string | null
+    recipientId?: string | null
   }
 
   export type CircleMemberUpdateWithoutCircleInput = {
@@ -17130,6 +19404,18 @@ export namespace Prisma {
     recipientId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type MessageCreateManyOrganizerInput = {
+    id?: string
+    content: string
+    createdAt?: Date | string
+    isRead?: boolean
+    sender: string
+    tripId?: string | null
+    circleId?: string | null
+    userId?: string | null
+    recipientId?: string | null
+  }
+
   export type MessageUpdateWithoutOrganizerInput = {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
@@ -17199,6 +19485,10 @@ export namespace Prisma {
      * @deprecated Use BookingDefaultArgs instead
      */
     export type BookingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BookingDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PaymentDefaultArgs instead
+     */
+    export type PaymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PaymentDefaultArgs<ExtArgs>
     /**
      * @deprecated Use CircleDefaultArgs instead
      */

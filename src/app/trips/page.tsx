@@ -1,8 +1,8 @@
-import { getTrips } from '@/app/actions/trips';
+import { getAdminTrips } from '@/app/actions/admin';
 import TripsClient from '@/components/trips/TripsClient';
 
 export default async function TripsPage() {
-    const { data: trips, error } = await getTrips();
+    const { data: trips, error } = await getAdminTrips();
 
     return (
         <div className="space-y-6 h-full">

@@ -4,6 +4,9 @@ import { Edit, Trash2, MapPin, Star, Calendar, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { deleteTrip } from "@/app/actions/trips";
+import { toggleTripStatus } from "@/app/actions/admin";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import TripTabs from "./TripTabs";
 import TripOverview from "./TripOverview";
 import RouteTab from "./RouteTab";
@@ -59,6 +62,23 @@ export default function TripDetails({ trip }: TripDetailsProps) {
                 </div>
 
                 <div className="absolute top-4 right-4 flex gap-2">
+                    <button
+                        onClick={async () => {
+                            const result = await toggleTripStatus(trip.id, trip.status);
+                            if (result.success) {
+                                toast.success(`Trip marks as ${trip.status === 'active' ? 'Draft' : 'Active'}`);
+                            } else {
+                                toast.error("Failed to update status");
+                            }
+                        }}
+                        className={`px-3 py-1.5 rounded-full text-xs font-bold backdrop-blur-md transition-all ${trip.status === 'active'
+                            ? "bg-green-500/20 text-white border border-green-400/30 hover:bg-green-500/30"
+                            : "bg-yellow-500/20 text-white border border-yellow-400/30 hover:bg-yellow-500/30"
+                            }`}
+                    >
+                        {trip.status === 'active' ? 'ACTIVE' : 'DRAFT'}
+                    </button>
+                    <div className="w-px h-6 bg-white/20 mx-1 self-center" />
                     <Link
                         href={`/trips/${trip.id}/edit`}
                         className="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white/30 transition-colors"

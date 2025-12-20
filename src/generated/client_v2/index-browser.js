@@ -101,6 +101,9 @@ Prisma.NullTypes = {
  */
 
 exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
+  ReadUncommitted: 'ReadUncommitted',
+  ReadCommitted: 'ReadCommitted',
+  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 });
 
@@ -171,9 +174,21 @@ exports.Prisma.BookingScalarFieldEnum = {
   tripId: 'tripId',
   date: 'date',
   guests: 'guests',
-  totalPrice: 'totalPrice',
+  totalAmount: 'totalAmount',
   status: 'status',
-  paymentStatus: 'paymentStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PaymentScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  amount: 'amount',
+  currency: 'currency',
+  provider: 'provider',
+  transactionId: 'transactionId',
+  status: 'status',
+  metadata: 'metadata',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -247,6 +262,11 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
@@ -257,6 +277,7 @@ exports.Prisma.ModelName = {
   User: 'User',
   Trip: 'Trip',
   Booking: 'Booking',
+  Payment: 'Payment',
   Circle: 'Circle',
   CircleMember: 'CircleMember',
   Organizer: 'Organizer',
