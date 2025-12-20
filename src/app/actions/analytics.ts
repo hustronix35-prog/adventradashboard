@@ -11,7 +11,7 @@ export async function getAnalyticsData() {
         })
 
         // 2. Calculate Total Revenue & Counts
-        const revenue = bookings.reduce((sum, booking) => sum + booking.totalPrice, 0)
+        const revenue = bookings.reduce((sum, booking) => sum + booking.totalAmount, 0)
         const bookingsCount = bookings.length
 
         // 3. Trip Performance (Bookings per trip)
@@ -41,7 +41,7 @@ export async function getAnalyticsData() {
             const date = new Date(booking.date)
             if (date.getFullYear() === currentYear) {
                 const monthIdx = date.getMonth()
-                revenueByMonth[monthIdx] += booking.totalPrice
+                revenueByMonth[monthIdx] += booking.totalAmount
                 bookingsByMonth[monthIdx] += 1
             }
         })

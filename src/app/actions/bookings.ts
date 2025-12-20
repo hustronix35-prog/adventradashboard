@@ -8,6 +8,7 @@ export async function getBookings() {
             include: {
                 user: true,
                 trip: true,
+                payment: true
             },
             orderBy: {
                 createdAt: 'desc',
@@ -20,9 +21,11 @@ export async function getBookings() {
             email: booking.user.email,
             trip: booking.trip.title,
             date: booking.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-            amount: `$${booking.totalPrice.toLocaleString()}`,
+            amount: `$${booking.totalAmount.toLocaleString()}`,
             status: booking.status.charAt(0).toUpperCase() + booking.status.slice(1),
-            payment: booking.paymentStatus.charAt(0).toUpperCase() + booking.paymentStatus.slice(1),
+            payment: booking.payment?.status
+                ? booking.payment.status.charAt(0).toUpperCase() + booking.payment.status.slice(1)
+                : 'Pending',
             avatar: booking.user.image || null,
         }))
     } catch (error) {

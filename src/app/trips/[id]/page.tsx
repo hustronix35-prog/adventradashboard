@@ -35,8 +35,8 @@ export default async function TripDetailsPage(props: TripDetailsPageProps) {
                         <span>{trip.location}</span>
                         <span className="mx-2">•</span>
                         <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${trip.status === 'active'
-                                ? 'bg-green-100 text-green-700'
-                                : 'bg-gray-100 text-gray-700'
+                            ? 'bg-green-100 text-green-700'
+                            : 'bg-gray-100 text-gray-700'
                             }`}>
                             {trip.status === 'active' ? 'Active' : 'Draft'}
                         </span>
@@ -127,8 +127,8 @@ export default async function TripDetailsPage(props: TripDetailsPageProps) {
                                     <span>Difficulty</span>
                                 </div>
                                 <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${trip.difficulty === 'Easy' ? 'bg-green-100 text-green-700' :
-                                        trip.difficulty === 'Moderate' ? 'bg-yellow-100 text-yellow-700' :
-                                            'bg-red-100 text-red-700'
+                                    trip.difficulty === 'Moderate' ? 'bg-yellow-100 text-yellow-700' :
+                                        'bg-red-100 text-red-700'
                                     }`}>
                                     {trip.difficulty}
                                 </span>
@@ -145,7 +145,7 @@ export default async function TripDetailsPage(props: TripDetailsPageProps) {
                                 <div className="text-xs text-gray-500 mt-1">Total Bookings</div>
                             </div>
                             <div className="p-4 bg-gray-50 rounded-xl text-center">
-                                <div className="text-2xl font-bold text-primary">{trip.reviews || 0}</div>
+                                <div className="text-2xl font-bold text-primary">{trip.reviewCount || 0}</div>
                                 <div className="text-xs text-gray-500 mt-1">Reviews</div>
                             </div>
                         </div>

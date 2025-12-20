@@ -14,7 +14,7 @@ export async function getCustomers() {
         })
 
         return customers.map(customer => {
-            const totalSpent = customer.bookings.reduce((sum, booking) => sum + booking.totalPrice, 0)
+            const totalSpent = customer.bookings.reduce((sum, booking) => sum + booking.totalAmount, 0)
             const tripsCount = customer.bookings.length
 
             // Determine status based on recent activity or other logic

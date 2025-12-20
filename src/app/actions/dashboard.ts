@@ -7,7 +7,7 @@ export async function getDashboardStats() {
         const [totalRevenue, totalBookings, activeTrips, newCustomers] = await Promise.all([
             prisma.booking.aggregate({
                 _sum: {
-                    totalPrice: true
+                    totalAmount: true
                 },
                 where: {
                     status: 'confirmed'
@@ -30,7 +30,7 @@ export async function getDashboardStats() {
         ])
 
         return {
-            revenue: totalRevenue._sum.totalPrice || 0,
+            revenue: totalRevenue._sum.totalAmount || 0,
             bookings: totalBookings,
             activeTrips,
             newCustomers
@@ -73,7 +73,7 @@ export async function getRecentBookings() {
             user: booking.user.name || booking.user.email,
             trip: booking.trip.title,
             date: booking.createdAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-            amount: `$${booking.totalPrice}`,
+            amount: `$${booking.totalAmount}`,
             status: booking.status.charAt(0).toUpperCase() + booking.status.slice(1),
             avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(booking.user.name || 'User')}&background=random`
         }))
@@ -137,7 +137,7 @@ export async function getRevenueData() {
             },
             select: {
                 createdAt: true,
-                totalPrice: true
+                totalAmount: true
             }
         })
 
@@ -154,7 +154,7 @@ export async function getRevenueData() {
         bookings.forEach(booking => {
             const month = booking.createdAt.toLocaleString('default', { month: 'short' })
             if (monthlyRevenue.has(month)) {
-                monthlyRevenue.set(month, (monthlyRevenue.get(month) || 0) + booking.totalPrice)
+                monthlyRevenue.set(month, (monthlyRevenue.get(month) || 0) + booking.totalAmount)
             }
         })
 

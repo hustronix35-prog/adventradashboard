@@ -10,7 +10,9 @@ export async function getPaymentHistory() {
     const bookings = await prisma.booking.findMany({
         where: {
             status: 'confirmed',
-            paymentStatus: 'paid'
+            payment: {
+                status: 'completed'
+            }
         },
         include: {
             user: true,
@@ -29,7 +31,7 @@ export async function getPaymentHistory() {
         }),
         from: booking.user.name || 'Unknown',
         trip: booking.trip.title,
-        amount: `$${booking.totalPrice}` // Using $ as per seed data, though UI shows ₹. I'll stick to $ or convert. UI uses ₹, let's format as currency.
+        amount: `$${booking.totalAmount}` // Using $ as per seed data, though UI shows ₹. I'll stick to $ or convert. UI uses ₹, let's format as currency.
     }))
 }
 
@@ -38,5 +40,82 @@ export async function getAccountStatus() {
     return {
         isActive: true,
         isPublic: true
+    }
+}
+
+import { revalidatePath } from 'next/cache'
+
+export async function updateProfile(formData: FormData) {
+    const session = await getServerSession(authOptions)
+    if (!session || !session.user || !session.user.email) {
+        return { success: false, error: 'Not authenticated' }
+    }
+
+    try {
+        const name = formData.get('name') as string
+        const email = formData.get('email') as string
+        const phone = formData.get('phone') as string
+        const image = formData.get('image') as string
+        // const bio = formData.get('bio') as string // Bio not in User model
+
+        await prisma.user.update({
+            where: { email: session.user.email },
+            data: {
+                name,
+                email,
+                phone,
+                image
+            }
+        })
+
+        revalidatePath('/settings')
+        return { success: true }
+    } catch (error) {
+        console.error('Failed to update profile:', error)
+        return { success: false, error: 'Failed to update profile' }
+    }
+}
+
+import bcrypt from 'bcryptjs'
+
+export async function changePassword(formData: FormData) {
+    const session = await getServerSession(authOptions)
+    if (!session || !session.user || !session.user.email) {
+        return { success: false, error: 'Not authenticated' }
+    }
+
+    try {
+        const currentPassword = formData.get('currentPassword') as string
+        const newPassword = formData.get('newPassword') as string
+        const confirmPassword = formData.get('confirmPassword') as string
+
+        if (newPassword !== confirmPassword) {
+            return { success: false, error: 'New passwords do not match' }
+        }
+
+        const user = await prisma.user.findUnique({
+            where: { email: session.user.email }
+        })
+
+        if (!user || !user.password) {
+            return { success: false, error: 'User not found' }
+        }
+
+        const isValid = await bcrypt.compare(currentPassword, user.password)
+        if (!isValid) {
+            return { success: false, error: 'Incorrect current password' }
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10)
+
+        await prisma.user.update({
+            where: { email: session.user.email },
+            data: { password: hashedPassword }
+        })
+
+        return { success: true }
+    } catch (error) {
+        console.error('Failed to change password:', error)
+        return { success: false, error: 'Failed to change password' }
     }
 }
